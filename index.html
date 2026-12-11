@@ -287,6 +287,15 @@ html { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
 .terms-box { max-height: 210px; overflow: auto; padding: 12px 14px; border-radius: 12px; background: var(--fill); font-size: .82rem; line-height: 1.5; }
 .terms-box h3 { font-size: .9rem; margin: 12px 0 2px; }
 .btn:disabled { opacity: .4; cursor: not-allowed; }
+.setup { padding: 10px 16px 4px; max-width: 560px; margin: 0 auto 18px; }
+.setup .bar { height: 4px; margin: 8px 0 2px; }
+.srow { display: flex; align-items: center; gap: 10px; padding: 7px 0; flex-wrap: wrap; }
+.srow + .srow { border-top: 1px solid var(--line); }
+.srow b { font-size: .88rem; font-weight: 600; } .srow small { font-size: .76rem; }
+.srow .act { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.btn.sm { padding: 6px 14px; font-size: .82rem; }
+select.input.sm { width: auto; padding: 6px 30px 6px 12px; font-size: .85rem; border-radius: 999px; }
+.setup .chk { width: 20px; height: 20px; } .setup .chk .ico { width: 12px; height: 12px; }
 .chk { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--fill); color: var(--text-3); }
 .chk.on { background: var(--accent); color: var(--on-accent); }
 .chk .ico { width: 15px; height: 15px; }
@@ -588,6 +597,19 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
   w.termsOk = () => (U.get('terms', null) || {}).v === TERMS_V;
   w.acceptTerms = () => U.put('terms', { v: TERMS_V, at: today() });
   w.YEARS = [['1', '1st Year'], ['2', '2nd Year'], ['3', '3rd Year'], ['ty', 'Transition Year'], ['5', '5th Year'], ['6', '6th Year'], ['other', 'Other']];
+  w.FORM = { '1': 1, '2': 2, '3': 3, 'ty': 4, '5': 5, '6': 6 };            // school year -> Bandon form
+  w.setYear = v => { U.set('year', v); syncSchool(); };
+  /* auto-add school dates: term dates + the parent-teacher meeting for your own form. Runs on sign-in, when the year changes and after a cloud sync. */
+  w.syncSchool = () => {
+    const sc = U.get('school', null); if (!sc || !sc.on || !w.SCHOOL) return false;
+    const ev = U.get('events', []), mine = FORM[U.get('year', '')], seen = new Set(sc.seen || []), want = {}, isSch = e => e.sch && /^bgs-/.test(e.id);
+    SCHOOL.ev.forEach(([d, t, tm, f], i) => { if (f === 'b' && !sc.b) return; if (f === 'p') { const m = /Form (\d)/.exec(t); if (!sc.all && !(m && +m[1] === mine)) return; } const id = 'bgs-' + d + '-' + i; want[id] = { id, t, d, tm: tm || '', sub: '', ex: false, sch: true }; });
+    const out = ev.filter(e => !(isSch(e) && !want[e.id])); let ch = out.length !== ev.length; const have = new Set(out.map(e => e.id));
+    ev.forEach(e => { if (isSch(e) && !want[e.id]) seen.delete(e.id); });          // dropped by a setting: may come back if wanted again
+    Object.keys(want).forEach(id => { if (have.has(id)) seen.add(id); else if (!seen.has(id)) { out.push(want[id]); seen.add(id); ch = true; } });   // dates you deleted yourself are not re-added
+    const sa = [...seen]; if (ch) U.set('events', out); if (ch || sa.length !== (sc.seen || []).length) U.set('school', Object.assign({}, sc, { seen: sa }));
+    return ch;
+  };
   w.yearLabel = () => { const y = U.get('year', ''), f = YEARS.find(x => x[0] === y); return f ? f[1] : ''; };
   /* one account per device: the account is simply the profile stored on this device */
   w.lastAccount = () => Object.keys(users())[0] || null;
@@ -598,7 +620,7 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
     P = sl + ':'; w.ME = { slug: sl, n }; if (o.before) o.before(); if (o.terms) acceptTerms();
     G.del('_last'); G.del('_remember'); try { sessionStorage.removeItem('lumina:_last'); } catch (e) {}
     if (o.before) U.put('name', n); else U.set('name', n); if (!U.get('since', '')) U.set('since', today());
-    applySettings(); TM.reset('focus'); $('#auth').classList.add('hidden'); buildNav(); route(); if (w.cloudSync && w.cloudLinked()) w.cloudSync();
+    applySettings(); TM.reset('focus'); $('#auth').classList.add('hidden'); syncSchool(); buildNav(); route(); if (w.cloudSync && w.cloudLinked()) w.cloudSync();
     if (!termsOk()) showAuth('gate');                         // accounts made before the terms step must accept once
   };
   w.removeAccount = sl => { try { Object.keys(localStorage).filter(k => k.startsWith('lumina:' + sl + ':') || k === 'lumina:av:' + sl).forEach(k => localStorage.removeItem(k)); } catch (e) {} const u = users(); delete u[sl]; G.set('_users', u); };
@@ -691,28 +713,29 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
   const TIPS = ['Small sessions, done daily, beat long ones done rarely.', 'Test yourself before you feel ready. It shows you what to fix.', 'Put your phone in another room for the next 25 minutes.', 'Explain it out loud. Where you stumble is where to revise.', 'Sleep is part of studying. Protect it.', 'Start with the topic you have been avoiding.', 'Plan tomorrow tonight: three tasks, no more.'];
   const JUMP = [['timer', 'Custom timer', 'Pomodoro, deep work or your own rhythm.', 'timer'], ['techniques', 'Techniques', 'Twelve proven methods, step by step.', 'bulb'], ['notepad', 'Notepad', 'Notes that save as you type.', 'doc'], ['calendar', 'Calendar', 'Plan sessions and count down to exams.', 'calendar'], ['cards', 'Flashcards', 'Spaced repetition built in.', 'cards'], ['calc', 'Calculator', 'Scientific, grades and percentages.', 'calc']];
   const backupBanner = () => { const has = U.get('sessions', []).length || U.get('pad', []).length || U.get('tasks', []).length || U.get('cards', []).length, last = U.get('lastbackup', ''), since = U.get('since', today()); if (!has || (last ? dleft(last) > -7 : dleft(since) > -3)) return ''; return `<div class="card row between" style="margin-bottom:14px;flex-wrap:wrap"><span>${last ? 'It has been over a week since your last backup.' : 'You have not backed up your data yet.'}<br><small class="muted">Your data lives only in this browser.</small></span><button class="btn" data-act="bk">${ic('download')} Back up now</button></div>`; };
-  /* ---- account set-up checklist ---- */
-  const yrChips = act => `<div class="yrs">${YEARS.map(([v, l]) => `<button data-act="${act}" data-v="${v}" aria-pressed="${U.get('year', '') === v}">${l}</button>`).join('')}</div>`;
-  const setupItems = () => { const cl = w.cloudLinked && w.cloudLinked(), cr = w.cloudReady && w.cloudReady(), c = U.get('_cloud', null), tm = U.get('terms', null);
+  /* ---- account set-up checklist (compact, sits under the greeting) ---- */
+  const setupItems = () => { const cl = w.cloudLinked && w.cloudLinked(), cr = w.cloudReady && w.cloudReady(), c = U.get('_cloud', null), tm = U.get('terms', null), sc = U.get('school', null) || {}, pic = getAv(w.ME.slug);
     return [
-      { id: 'terms', done: termsOk(), t: 'Accept the Terms and Privacy Policy', d: tm && tm.at ? 'Accepted ' + fmtD(tm.at) : '', a: '' },
-      { id: 'year', done: !!yearLabel(), t: 'Choose your school year', d: yearLabel() ? 'You are in ' + yearLabel() + '. Tap another to change it.' : 'Used to tailor Lumina to you.', a: yrChips('su-yr') },
-      { id: 'pic', done: !!getAv(w.ME.slug), t: 'Add a profile picture', d: getAv(w.ME.slug) ? 'Looking good.' : 'Optional, but it makes the app feel like yours.', a: `<label class="btn" for="su-file" style="cursor:pointer">${ic('plus')} ${getAv(w.ME.slug) ? 'Change photo' : 'Add photo'}</label><input type="file" id="su-file" accept="image/*" hidden>` }
-    ].concat(cr ? [{ id: 'cloud', done: !!cl, t: 'Set up cloud sync', d: cl ? 'Signed in as ' + (c ? c.u : '') + '. Your data follows you to any device.' : 'Use your account on your phone, laptop and school computer. Username and password, no email.', a: cl ? '' : `<button class="btn primary" data-act="su-cloud">${ic('cloud')} Set up</button>` }] : []); };
+      { id: 'terms', done: termsOk(), t: 'Accept the Terms', d: tm && tm.at ? 'Accepted' : '', a: '' },
+      { id: 'year', done: !!yearLabel(), t: 'School year', d: '', a: `<select class="input sm" id="su-yrsel" aria-label="School year"><option value="">Choose…</option>${YEARS.map(([v, l]) => `<option value="${v}" ${U.get('year', '') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>` },
+      { id: 'school', done: !!(sc.on || sc.off), t: 'School dates', d: sc.on ? 'Added automatically' : sc.off ? 'Skipped' : 'Bandon Grammar term dates and your parent-teacher meeting', a: sc.on || sc.off ? '' : `<button class="btn sm primary" data-act="su-school">Add</button><button class="btn sm" data-act="su-noschool">Not my school</button>` },
+      { id: 'pic', done: !!pic, t: 'Profile picture', d: '', a: `<label class="btn sm" for="su-file" style="cursor:pointer">${pic ? 'Change' : 'Add photo'}</label><input type="file" id="su-file" accept="image/*" hidden>` },
+    ].concat(cr ? [{ id: 'cloud', done: !!cl, t: 'Cloud sync', d: cl ? 'Signed in as ' + (c ? c.u : '') : 'Use your account on any device', a: cl ? '' : `<button class="btn sm primary" data-act="su-cloud">Set up</button>` }] : []); };
   const setupAll = () => setupItems().every(i => i.done);
   const setupCard = () => { if ((U.get('setup', {}) || {}).hide) return ''; const it = setupItems(), n = it.filter(i => i.done).length; if (n === it.length) return '';
-    return `<section class="card stack" id="setup" style="margin-bottom:14px"><div class="row between"><div><p class="eyebrow">Get set up</p><h2>${n} of ${it.length} done</h2></div><button class="x" data-act="su-hide" aria-label="Hide checklist" title="Hide checklist">&times;</button></div><div class="bar"><i style="--v:${Math.round(n / it.length * 100)}%"></i></div>
-      <div class="list">${it.map(i => `<div class="item" style="gap:12px;flex-wrap:wrap;align-items:flex-start"><span class="chk ${i.done ? 'on' : ''}">${ic('tick')}</span><span class="grow" style="min-width:160px"><b>${i.t}</b>${i.d ? `<br><small class="muted">${esc(i.d)}</small>` : ''}</span>${i.a && !(i.done && i.id !== 'year' && i.id !== 'pic') ? `<span style="flex-basis:100%;padding-left:38px">${i.a}</span>` : ''}</div>`).join('')}</div></section>`; };
+    return `<section class="card setup" id="setup"><div class="row between"><span class="eyebrow">Get set up · ${n} of ${it.length}</span><button class="x" data-act="su-hide" aria-label="Hide checklist" title="Hide checklist">&times;</button></div><div class="bar"><i style="--v:${Math.round(n / it.length * 100)}%"></i></div>
+      ${it.map(i => `<div class="srow"><span class="chk ${i.done ? 'on' : ''}">${ic('tick')}</span><span class="grow" style="min-width:0"><b>${i.t}</b>${i.d ? ` <small class="muted">${esc(i.d)}</small>` : ''}</span>${i.a ? `<span class="act">${i.a}</span>` : ''}</div>`).join('')}</section>`; };
   const paintToday = el => {
     const name = U.get('name', 'Guest'), c = cfg(), td = today();
     const ses = U.get('sessions', []), tasks = U.get('tasks', []), ev = U.get('events', []);
     const mins = ses.filter(s => s.d === td).reduce((a, s) => a + s.m, 0), pct = Math.min(100, Math.round(mins / c.goal * 100));
     const open = tasks.filter(t => !t.done), up = ev.filter(e => e.d >= td).sort((a, b) => (a.d + (a.tm || '')).localeCompare(b.d + (b.tm || ''))).slice(0, 5);
     const tech = TECH[new Date().getDate() % TECH.length];
-    el.innerHTML = `${setupCard()}<section class="hero"><a href="#/settings" title="Edit your profile" style="text-decoration:none">${avHTML(w.ME.slug, name, 88)}</a><p class="eyebrow" id="hc"></p>
+    el.innerHTML = `<section class="hero"><a href="#/settings" title="Edit your profile" style="text-decoration:none">${avHTML(w.ME.slug, name, 88)}</a><p class="eyebrow" id="hc"></p>
       <h1>${greet()},<br><em>${esc(name)}.</em></h1><p class="sub">${TIPS[new Date().getDate() % TIPS.length]}</p>
       <div class="row" style="flex-wrap:wrap;justify-content:center"><a class="btn primary" href="#/timer">${ic('play')} Start focus</a><a class="btn" href="#/notepad">${ic('pencil')} New note</a><a class="btn" href="#/cards">${ic('cards')} Review cards</a></div>
       <span class="row" style="gap:8px;justify-content:center;flex-wrap:wrap"><span class="chip">${ic('flame')} ${calcStreak(ses)}-day streak</span>${yearLabel() ? `<span class="chip">${esc(yearLabel())}</span>` : ''}</span></section>
+      ${setupCard()}
       ${backupBanner()}
       <section class="grid cols-4">
         <div class="card"><p class="eyebrow">Focus today</p><h2>${mins} min</h2><div class="bar" style="margin-top:10px"><i style="--v:${pct}%"></i></div><p class="muted" style="font-size:.78rem;margin-top:6px">Goal ${c.goal} min</p></div>
@@ -730,11 +753,12 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
   const hclock = () => { const n = $('#hc'); if (n) n.textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + new Date().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); };
   V.today = { render(el) {
     paintToday(el); const iv = setInterval(hclock, 20000); leave.push(() => clearInterval(iv));
-    el.addEventListener('change', e => { if (e.target.id !== 'su-file') return; const f = e.target.files[0]; e.target.value = ''; if (!f) return; const was = setupAll(); imgToAvatar(f, d => { setAv(w.ME.slug, d); buildNav(); paintToday(el); if (!was && setupAll()) toast('All set. Setup complete'); }); });
+    el.addEventListener('change', e => { if (e.target.id === 'su-yrsel') { const was = setupAll(); if (e.target.value) { setYear(e.target.value); paintToday(el); if (!was && setupAll()) toast('All set. Setup complete'); } return; } if (e.target.id !== 'su-file') return; const f = e.target.files[0]; e.target.value = ''; if (!f) return; const was = setupAll(); imgToAvatar(f, d => { setAv(w.ME.slug, d); buildNav(); paintToday(el); if (!was && setupAll()) toast('All set. Setup complete'); }); });
     bind(el, {
       mood: b => moodAct(b),
       bk: () => { exportData(); paintToday(el); },
-      'su-yr': b => { const was = setupAll(); U.set('year', b.dataset.v); paintToday(el); if (!was && setupAll()) toast('All set. Setup complete'); },
+      'su-school': () => { const was = setupAll(); U.set('school', Object.assign({}, U.get('school', {}) || {}, { on: true, off: false })); syncSchool(); paintToday(el); toast('School dates added'); if (!was && setupAll()) toast('All set. Setup complete'); },
+      'su-noschool': () => { U.set('school', Object.assign({}, U.get('school', {}) || {}, { off: true, on: false })); paintToday(el); },
       'su-cloud': () => { w._scrollTo = 'cloud'; location.hash = '#/settings'; },
       'su-hide': () => { U.set('setup', { hide: true }); paintToday(el); toast('Checklist hidden. Everything is still in Settings'); },
       tick: b => { const t = U.get('tasks', []); const x = t.find(i => i.id === b.dataset.id); if (x) x.done = true; U.set('tasks', t); paintToday(el); }
@@ -1015,9 +1039,12 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
   const jcNames = () => [].concat.apply([], SCHOOL.groups.map(g => g[1])).map(n => n.toLowerCase());
   const starterList = () => { const cur = U.get('subj', null) || NOTES, jc = jcNames(); return NOTES.filter(d => !jc.includes(d.name.toLowerCase()) && cur.some(s => s.id === d.id && s.md === d.md)).map(d => d.name); };
   const schoolCard = () => { const have = (U.get('subj', null) || NOTES).map(s => s.name.toLowerCase()), starters = starterList();
-    return `<section class="card stack" id="sch" style="margin-top:14px;max-width:640px"><h2>Import from your school</h2><p class="muted">Bandon Grammar School 2026/27 key dates and Junior Cycle subjects, from the school's public website. Always check the school site for changes.</p><p class="muted" style="font-size:.8rem">Lumina is not affiliated with or endorsed by Bandon Grammar School.</p>
-      <div class="list"><label class="item"><input type="checkbox" class="cb" id="sch-b"><span class="grow">Include boarding dates</span></label><label class="item"><input type="checkbox" class="cb" id="sch-p" checked><span class="grow">Include parent-teacher meetings (all forms)</span></label></div>
-      <div class="row" style="flex-wrap:wrap"><button class="btn primary" data-act="sadd">${ic('calendar')} Add term dates to calendar</button><button class="btn" data-act="srm">Remove them</button></div>
+    const sc = U.get('school', null) || {}, form = FORM[U.get('year', '')];
+    return `<section class="card stack" id="sch" style="margin-top:14px;max-width:640px"><h2>Bandon Grammar School</h2><p class="muted">2026/27 term dates, parent-teacher meetings and Junior Cycle subjects from the school's public website. Always check the school site for changes.</p><p class="muted" style="font-size:.8rem">Lumina is not affiliated with or endorsed by Bandon Grammar School.</p>
+      <div class="list"><label class="item"><span class="grow">Auto-add school dates<br><small class="muted">Term dates and your parent-teacher meeting, added to your calendar and kept up to date</small></span><span class="switch"><input type="checkbox" id="sch-on" ${sc.on ? 'checked' : ''}><span></span></span></label>
+        <label class="item"><span class="grow">Include boarding dates</span><span class="switch"><input type="checkbox" id="sch-b" ${sc.b ? 'checked' : ''}><span></span></span></label>
+        <div class="item" style="flex-wrap:wrap"><span class="grow">Parent-teacher meetings<br><small class="muted">${form ? 'Your form: Form ' + form : 'Choose your school year above to get your own meeting'}</small></span><div class="seg"><button data-act="spall" data-v="0" aria-pressed="${!sc.all}">My form</button><button data-act="spall" data-v="1" aria-pressed="${!!sc.all}">All forms</button></div></div></div>
+      <button class="btn" data-act="srm" style="justify-self:start">Remove school dates</button>
       <h3 style="margin-top:8px">Junior Cycle subjects</h3><p class="muted" style="font-size:.85rem">Tap a subject to add it. It is saved straight away and appears under Subjects.</p>
       ${SCHOOL.groups.map(([t, ns, core]) => `<div class="row between" style="margin-top:6px"><p class="eyebrow">${t}</p>${core ? `<button class="chip" data-act="saddcore">Add all core</button>` : ''}</div><div class="chips">${ns.map(n => have.includes(n.toLowerCase()) ? `<span class="chip" style="opacity:.55">${ic('check')} ${esc(n)}</span>` : `<button class="chip" data-act="sadd1" data-n="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>`).join('')}
       ${starters.length ? `<button class="btn" data-act="srmst" style="justify-self:start">Remove unused starter subjects (${starters.join(', ')})</button>` : ''}
@@ -1050,6 +1077,8 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
       const ca = $('#ca'); if (ca) { ca.oninput = e => setCfg({ accent: e.target.value }); $('#cbg').oninput = e => setCfg({ bgc: e.target.value }); }
       $('#nm').oninput = e => { w._pf.n = e.target.value.slice(0, 30); const pv = $('#pf-prev'); if (pv && !pv.querySelector('img')) pv.textContent = (w._pf.n[0] || '?').toUpperCase(); $('#pf-st').textContent = 'Unsaved changes'; };
       $('#pf-file').onchange = e => { const f = e.target.files[0]; if (f) imgToAvatar(f, d => { w._pf.av = d; draw(); }); e.target.value = ''; };
+      $('#sch-on').onchange = e => { U.set('school', Object.assign({}, U.get('school', {}) || {}, e.target.checked ? { on: true, off: false } : { on: false })); const ch = e.target.checked && syncSchool(); draw(); toast(e.target.checked ? (ch ? 'School dates added' : 'Already in your calendar') : 'Auto-add off. Existing dates stay'); };
+      $('#sch-b').onchange = e => { U.set('school', Object.assign({}, U.get('school', {}) || {}, { b: e.target.checked })); syncSchool(); draw(); toast('Saved'); };
       $('#sw').oninput = e => { setCfg({ side: +e.target.value }); };
       $('#sw').onchange = draw;
       $('#st').onchange = e => setCfg({ stars: e.target.checked });
@@ -1059,14 +1088,12 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
     }
     bind(el, {
       set: b => { setCfg({ [b.dataset.k]: b.dataset.v }); draw(); toast('Saved'); },
-      sadd: () => { const inc = f => $('#sch-' + f).checked, ev = U.get('events', []); let n = 0;
-        SCHOOL.ev.forEach(([d, t, tm, f], i) => { if ((f === 'b' && !inc('b')) || (f === 'p' && !inc('p'))) return; const id = 'bgs-' + d + '-' + i; if (ev.some(e => e.id === id)) return; ev.push({ id, t, d, tm: tm || '', sub: '', ex: false, sch: true }); n++; });
-        U.set('events', ev); alert(n ? 'Added ' + n + ' dates to your calendar.' : 'Those dates are already in your calendar.'); },
-      srm: () => { const ev = U.get('events', []), k = ev.filter(e => !e.sch); U.set('events', k); alert('Removed ' + (ev.length - k.length) + ' school dates.'); },
+      spall: b => { U.set('school', Object.assign({}, U.get('school', {}) || {}, { all: b.dataset.v === '1' })); syncSchool(); draw(); toast('Saved'); },
+      srm: () => { const ev = U.get('events', []), k = ev.filter(e => !e.sch); U.set('events', k); U.set('school', { on: false, off: true, seen: [] }); draw(); toast('Removed ' + (ev.length - k.length) + ' school dates'); },
       sadd1: b => { addSubj([b.dataset.n]); draw(); toast('Added ' + b.dataset.n); },
       saddcore: () => { const n = addSubj(SCHOOL.groups[0][1]); draw(); toast(n ? 'Added ' + n + ' core subjects' : 'Core subjects already added'); },
       srmst: () => { const names = starterList(); if (!names.length) return; const subs = (U.get('subj', null) || NOTES).filter(s => !(NOTES.some(d => d.id === s.id && d.md === s.md) && names.includes(s.name))); U.set('subj', subs.map(s => ({ id: s.id, name: s.name, icon: s.icon, md: s.md }))); draw(); toast('Removed ' + names.length + ' starter subjects'); },
-      yr: b => { U.set('year', b.dataset.v); draw(); toast('Saved'); },
+      yr: b => { setYear(b.dataset.v); draw(); toast('Saved'); },
       pcol: b => { w._pf.c = b.dataset.c; draw(); },
       prmav: () => { w._pf.av = null; draw(); },
       pdis: () => { w._pf = pfFresh(); draw(); },
@@ -1392,7 +1419,7 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
     if (changed) refresh(); if (again) { again = false; sync(); }
   }
   w.cloudSync = sync;
-  function refresh() { const n = U.get('name', w.ME.n); if (n && n !== w.ME.n) { w.ME.n = n; const u = users(); if (u[w.ME.slug]) { u[w.ME.slug].n = n; G.set('_users', u); } } buildNav(); const a = document.activeElement; if (!(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) && $('#auth').classList.contains('hidden')) route(); }
+  function refresh() { if (w.syncSchool) w.syncSchool(); const n = U.get('name', w.ME.n); if (n && n !== w.ME.n) { w.ME.n = n; const u = users(); if (u[w.ME.slug]) { u[w.ME.slug].n = n; G.set('_users', u); } } buildNav(); const a = document.activeElement; if (!(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) && $('#auth').classList.contains('hidden')) route(); }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
   w.addEventListener('online', () => sync()); setInterval(() => { if (!document.hidden) sync(); }, 45000);
 
