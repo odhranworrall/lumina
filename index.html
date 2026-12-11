@@ -157,7 +157,7 @@ input[type=range] { width: 100%; accent-color: var(--text); }
 .mini .side a span, .mini .brand .t, .mini .uchip .who { display: none; }
 .mini .side a, .mini .brand, .mini .uchip { justify-content: center; padding-inline: 0; }
 .uchip { display: flex; align-items: center; gap: 10px; padding: 10px 8px; border-top: 1px solid var(--line); margin-top: 6px; }
-.av { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-weight: 800; flex: none; text-transform: uppercase; }
+.av { width: var(--s, 32px); height: var(--s, 32px); font-size: calc(var(--s, 32px) * .42); overflow: hidden; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-weight: 800; flex: none; text-transform: uppercase; }
 .who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-size: .9rem; }
 @media (max-width: 860px) { .resizer { display: none; } .tabbar a span { font-size: .64rem; } }
 
@@ -275,6 +275,20 @@ html { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
   .muted, .eyebrow { color: #444 !important; } .notes-layout { display: block !important; }
   textarea.input { border: 0 !important; background: none !important; color: #000 !important; min-height: 0 !important; field-sizing: content; resize: none; }
 }
+
+/* ---------- accounts ---------- */
+.av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.accts { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; }
+.acct { position: relative; }
+.acct-b { width: 100%; display: grid; justify-items: center; gap: 8px; padding: 14px 8px; border: 0; border-radius: 18px; background: var(--fill); color: var(--text); font: inherit; cursor: pointer; transition: transform .2s; }
+.acct-b:hover { transform: translateY(-2px); } .acct-b:active { transform: scale(.96); }
+.acct-b b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.acct-x { position: absolute; top: -6px; right: -6px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: #ff453a; color: #fff; font-size: 1rem; line-height: 1; cursor: pointer; }
+#umenu { position: fixed; left: 12px; bottom: 76px; width: max(210px, calc(var(--side) - 24px)); z-index: 60; padding: 8px; display: grid; gap: 2px; background: var(--card-2); }
+#umenu a, #umenu button { display: flex; align-items: center; gap: 10px; padding: 10px; border: 0; border-radius: 10px; background: none; color: var(--text); font: inherit; text-decoration: none; cursor: pointer; text-align: left; }
+#umenu a:hover, #umenu button:hover { background: var(--fill); }
+@media (max-width: 860px) { #umenu { left: 12px; right: 12px; width: auto; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
+.uchip { cursor: pointer; border-radius: 12px; } .uchip:hover { background: var(--fill); }
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-book-stack" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol><symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14zM5 19l7-7"/></symbol><symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 5H7l6 7-6 7h11"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol><symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M5 8h14M5 8l-3 7a3 3 0 0 0 6 0zM19 8l-3 7a3 3 0 0 0 6 0z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></symbol><symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></symbol><symbol id="i-logo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="6"/><path d="M9 7.5v6.2a3.3 3.3 0 0 0 3.3 3.3H16"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-7M12 20V6M17 20v-10"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a2 2 0 0 0 0-4"/></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol></svg><canvas id="stars" aria-hidden="true"></canvas>
 <button class="fab" id="fab" aria-label="Search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
@@ -286,12 +300,15 @@ html { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
 </div>
 <div id="auth" class="hidden"><div class="card box">
 <div class="brand" style="padding:0"><svg class="ico" aria-hidden="true"><use href="#i-logo"/></svg><span class="t">Lumina Study</span></div>
-<div><h1 style="font-size:1.8rem">Sign in</h1><p class="muted" style="margin-top:6px">Pick a name to open your own notes, tasks and timer on this device.</p></div>
-<form id="authf" class="form"><div class="field"><label for="authn">Your name</label><input class="input" id="authn" autocomplete="given-name" maxlength="30" placeholder="e.g. Odhran" required></div>
-<button class="btn primary" style="justify-content:center">Sign in</button></form>
-<div id="authu" class="stack hidden"><p class="eyebrow">Or continue as</p><div class="users" id="authl"></div></div>
+<div><h1 style="font-size:1.8rem" id="auth-title">Welcome</h1><p class="muted" style="margin-top:6px" id="auth-sub"></p></div>
+<div id="auth-accts" class="accts"></div>
+<form id="authf" class="form hidden"><div class="row" style="gap:14px"><label for="auth-file" class="av" id="auth-prev" style="--s:64px;cursor:pointer" title="Add a photo">+</label><input type="file" id="auth-file" accept="image/*" hidden><div class="field grow"><label for="authn">Your name</label><input class="input" id="authn" autocomplete="given-name" maxlength="30" placeholder="e.g. Odhran" required></div></div>
+<div class="row" style="gap:8px"><button class="btn primary grow" style="justify-content:center">Continue</button><button type="button" class="btn hidden" id="auth-cancel">Back</button></div></form>
+<button class="btn" id="auth-add" style="justify-content:center">Add account</button>
+<label class="row" style="gap:10px"><input type="checkbox" class="cb" id="rem" checked><span>Remember me on this device</span></label>
 <button class="btn" id="guest" style="justify-content:center">Continue as guest</button>
-<p class="muted" style="font-size:.78rem">No password: this just keeps profiles separate on this device. Data never leaves your browser.</p>
+<button class="x" id="auth-manage" style="justify-self:center">Manage accounts</button>
+<p class="muted" style="font-size:.78rem">There is no password or PIN. Anyone using this browser can open these accounts. Data never leaves your device.</p>
 </div></div>
 <script>window.NOTES=[{"id": "biology", "name": "Biology", "icon": "leaf", "color": "#30d158", "md": "## Cells\n- Prokaryotes have no nucleus; eukaryotes do\n- Mitochondria produce most of the cell's ATP\n- Ribosomes build proteins; the nucleus holds DNA\n## Genetics\n- Genes are sections of DNA coding for proteins\n- Alleles can be dominant or recessive\n- Punnett squares predict inheritance ratios\n## Key terms\n- Osmosis: water moving across a partially permeable membrane\n- Enzyme: a biological catalyst that is shaped for one substrate"}, {"id": "maths", "name": "Mathematics", "icon": "sigma", "color": "#0a84ff", "md": "## Algebra\n- Quadratic formula: x = (-b \u00b1 \u221a(b\u00b2 - 4ac)) / 2a\n- Factorise first, then solve each bracket equal to zero\n## Geometry\n- Pythagoras: a\u00b2 + b\u00b2 = c\u00b2\n- Circle area = \u03c0r\u00b2, circumference = 2\u03c0r\n## Statistics\n- Mean, median, mode, range\n- Probability of independent events: multiply"}, {"id": "history", "name": "History", "icon": "landmark", "color": "#ff375f", "md": "## How to write a strong answer\n- Point, evidence, explain, link back to the question\n- Use dates and named people as evidence\n## Revision structure\n- Causes, events, consequences\n- Short-term vs long-term impacts\n- Who benefited and who lost?\n## To add\n- Your own topic notes here"}, {"id": "chemistry", "name": "Chemistry", "icon": "flask", "color": "#bf5af2", "md": "## Atoms\n- Protons + neutrons in the nucleus; electrons in shells\n- Atomic number = number of protons\n## Bonding\n- Ionic: transfer of electrons; Covalent: sharing\n- Metals conduct because of delocalised electrons\n## Reactions\n- Acid + alkali gives salt + water\n- Rate rises with temperature, concentration and surface area"}, {"id": "english", "name": "English", "icon": "book", "color": "#ff9f0a", "md": "## Essay skeleton\n- Thesis, three PEEL paragraphs, conclusion\n- PEEL: Point, Evidence, Explain, Link\n## Language techniques\n- Metaphor, simile, personification, alliteration\n- Always name the effect on the reader\n## Quotes bank\n- Add short quotes with the theme they support"}, {"id": "physics", "name": "Physics", "icon": "atom", "color": "#64d2ff", "md": "## Forces\n- F = ma\n- Weight = mass \u00d7 gravitational field strength (g \u2248 9.8 N/kg)\n## Energy\n- Kinetic energy = \u00bdmv\u00b2\n- Power = energy \u00f7 time\n## Electricity\n- V = IR\n- Series: same current; parallel: same voltage"}];</script><script>window.TECH=[
 {id:'pomodoro',n:'Pomodoro',tag:'Focus',sum:'Short, protected bursts of work with planned breaks.',f:25,b:5,steps:['Pick one task and write it down','Work for 25 minutes with your phone out of reach','Take a 5 minute break away from the screen','After 4 rounds, take a longer 15 to 30 minute break']},
@@ -311,14 +328,14 @@ window.LEGAL={
 terms:`<p>Last updated 11 December 2026.</p>
 <h3>1. What this is</h3><p>Lumina Study is a free personal study tool. It is provided as it is, with no promise that it will always be available or free of errors.</p>
 <h3>2. Your data stays on your device</h3><p>Notes, tasks, events, cards and settings are saved in your browser. Clearing your browser data, or switching device, will remove them. Use Export in Settings to back up.</p>
-<h3>3. Sign in</h3><p>Signing in creates a local profile name on this device so different people can keep separate data. It is not secure authentication and has no password. Do not store sensitive or private information, because anyone using this device and browser can open your profile.</p>
+<h3>3. Sign in</h3><p>Signing in creates a local profile (a name and an optional photo) on this device so different people can keep separate data, and can remember you next time. It is not secure authentication and has no password or PIN. Do not store sensitive or private information, because anyone using this device and browser can open your profile.</p>
 <h3>4. Acceptable use</h3><p>Use the site lawfully. Do not try to disrupt it, copy it and present it as your own work, or use it to store anything unlawful.</p>
 <h3>5. Your content</h3><p>You keep ownership of what you write. Only add material you have the right to use. Please do not paste copyrighted textbooks, past papers or other people's work that you are not allowed to share.</p>
 <h3>6. Study advice</h3><p>Study techniques and calculators are general information. They are not professional advice and cannot guarantee any grade or result. Check important calculations yourself.</p>
 <h3>7. Liability</h3><p>To the extent the law allows, the site's author is not liable for lost data or any loss from using the site. Nothing here limits rights you have by law.</p>
 <h3>8. Changes</h3><p>These terms and the site may change. The date above shows the latest version. Continuing to use the site means you accept the current terms.</p>`,
 privacy:`<p>Lumina Study has no server, accounts database or analytics.</p>
-<h3>What is stored</h3><p>Your profile name, notes, tasks, events, flashcards, timer settings and preferences are kept in your browser's local storage on this device only. Nothing is sent to us.</p>
+<h3>What is stored</h3><p>Your profile name and photo, notes, tasks, events, flashcards, timer settings and preferences are kept in your browser's local storage on this device only. Nothing is sent to us.</p>
 <h3>Cookies and tracking</h3><p>The site does not use advertising or tracking cookies, and loads no third party scripts or fonts.</p>
 <h3>Hosting</h3><p>The site is served by its hosting provider, which may keep standard technical logs such as IP addresses. That is outside the site's control. See your host's privacy policy.</p>
 <h3>Deleting your data</h3><p>Use Reset in Settings, or clear this site's data in your browser settings.</p>`,
@@ -327,6 +344,45 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
 <h3>Your content</h3><p>Everything you add belongs to you. We do not claim any rights in it.</p>
 <h3>Trademarks and fonts</h3><p>Apple, iPhone, iPad, Mac and SF Pro are trademarks of Apple Inc. The site only asks Apple devices to use the SF system font that is already installed on them. On other devices the site uses the Inter typeface, and headings use Instrument Serif Italic. Both are included with the site under the SIL Open Font License 1.1. This site is not affiliated with or endorsed by Apple or the Inter authors.</p>
 <h3>Third party material</h3><p>Do not upload or paste copyrighted work you do not have permission to use. If you believe content on this site infringes your copyright, contact the site owner through the repository this site is published from and it will be reviewed and removed where appropriate.</p>`
+};
+window.SCHOOL={
+src:'bandongrammar.ie (Calendar 2026/27, Junior Cycle)',
+ev:[
+['2026-08-28','Form 1: first day (10am to 4pm)','10:00'],
+['2026-08-30','Form 1 boarders: induction from 6:30pm','18:30','b'],
+['2026-08-31','Form 1: day 2 (9am to 2pm)','09:00'],
+['2026-09-01','Return to school: Forms 2, 3, 5 & 6','09:00'],
+['2026-09-02','Form 4 (TY) returns; classes as per timetable','09:00'],
+['2026-09-25','School closed (planned closure)'],
+['2026-10-03','School Open Day'],
+['2026-10-23','Midterm closure'],
+['2026-11-01','Boarding reopens','','b'],
+['2026-11-02','School resumes (classes 9am)','09:00'],
+['2026-11-16','School closed: teacher training day'],
+['2026-12-10','School closed: teacher training day'],
+['2026-12-22','Christmas holidays begin (boarding closes 12:30pm)'],
+['2027-01-05','Boarding reopens','','b'],
+['2027-01-06','School resumes (classes 9am)','09:00'],
+['2027-02-01','St Brigid\'s Day: school closed'],
+['2027-02-12','Mid-term closure'],
+['2027-02-21','Boarding reopens','','b'],
+['2027-02-22','School resumes (classes 9am)','09:00'],
+['2027-03-17','St Patrick\'s Day: school closed'],
+['2027-03-19','Easter holidays begin'],
+['2027-04-04','Boarding reopens','','b'],
+['2027-04-05','School resumes (classes 9am)','09:00'],
+['2027-05-03','May bank holiday: school closed'],
+['2027-06-04','Summer holidays begin'],
+['2027-06-09','State exams start (Forms 3 & 6)'],
+['2026-10-08','Parent-teacher meetings: Form 6','16:15','p'],
+['2026-10-21','Parent-teacher meetings: Form 3','16:15','p'],
+['2026-12-08','Parent-teacher meetings: Form 5','16:15','p'],
+['2027-01-13','Parent-teacher meetings: Form 2','16:15','p'],
+['2027-02-25','Parent-teacher meetings: Form 1','16:15','p'],
+['2027-03-10','Parent-teacher meetings: Form 4','16:15','p']
+],
+groups:[['Core subjects',['English','Geography','Irish','Mathematics','History','Science'],1],['Modern foreign language (pick one)',['French','German','Spanish'],0],['Choice subjects (pick two)',['Art','Business','Home Economics','Music','Technical Graphics','Woodwork'],0],['Short courses',['CSPE','SPHE','Physical Education'],0]],
+icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
 };
 </script><script>(function () {
   const c = document.getElementById('stars'); if (!c) return;
@@ -451,13 +507,20 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
     scrollTo(0, 0);
   };
   w.buildNav = () => {
-    const n = U.get('name', 'Guest');
+    const n = w.ME.n || 'Guest';
     $('#side').innerHTML = `<div class="brand">${ic('logo')}<span class="t">Lumina</span></div>` +
       `<button class="sbtn" id="sbtn" title="Search (Ctrl K)">${ic('search')}<span>Search</span><kbd>Ctrl K</kbd></button>` + (() => { let g = ''; return NAV.map(([id, l, i, gr]) => (gr !== g ? (g = gr, `<p class="grp">${gr}</p>`) : '') + `<a href="#/${id}" data-r="${id}" title="${l}">${ic(i)}<span>${l}</span></a>`).join(''); })() +
-      `<div class="spacer"></div><div class="uchip"><span class="av">${esc(n[0] || '?')}</span><span class="who">${esc(n)}</span><button class="x" id="out" title="Sign out" aria-label="Sign out">${ic('logout')}</button></div>`;
+      `<div class="spacer"></div><div class="uchip" id="uchip" role="button" tabindex="0" title="Account">${avHTML(w.ME.slug, n, 32)}<span class="who">${esc(n)}</span></div>`;
     $('#tabbar').innerHTML = TABS.map(([id, l, i]) => `<a href="#/${id}" data-r="${id}">${ic(i)}<span>${l}</span></a>`).join('');
-    $('#out').onclick = signOut;
+    $('#uchip').onclick = toggleUMenu; $('#uchip').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleUMenu(e); } };
   };
+  function toggleUMenu(e) {
+    e.stopPropagation(); let m = $('#umenu'); if (m) { m.remove(); return; }
+    m = document.createElement('div'); m.id = 'umenu'; m.className = 'card';
+    m.innerHTML = `<div class="row" style="gap:10px;padding:6px 8px 10px">${avHTML(w.ME.slug, w.ME.n, 40)}<b class="grow" style="overflow:hidden;text-overflow:ellipsis">${esc(w.ME.n)}</b></div><a href="#/settings">${ic('sliders')} Profile &amp; settings</a><button id="usw">${ic('logout')} Switch account</button>`;
+    document.body.appendChild(m); $('#usw').onclick = () => { m.remove(); signOut(); }; m.querySelector('a').onclick = () => m.remove();
+  }
+  document.addEventListener('click', e => { const m = $('#umenu'); if (m && !e.target.closest('#umenu, #uchip')) m.remove(); });
 
   /* ---- resizable side menu ---- */
   w.initResizer = () => {
@@ -474,21 +537,60 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
     });
   };
 
-  /* ---- sign in ---- */
-  w.showAuth = () => {
-    const users = G.get('_users', {}), ids = Object.keys(users);
-    $('#authl').innerHTML = ids.map(s => `<button class="chip" data-u="${esc(users[s])}">${esc(users[s])}</button>`).join('');
-    $('#authu').classList.toggle('hidden', !ids.length);
-    $('#auth').classList.remove('hidden'); $('#authn').focus();
+  /* ---- accounts: profiles, photos, remember me (no PIN) ---- */
+  const AVC = w.AVC = ['#9fcbff', '#ffb3c7', '#9be8cb', '#ffd27a', '#c9b6ff', '#ff9f6b', '#7dd3fc', '#d4d4d8'];
+  const slugOf = n => (n || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'guest';
+  const colorFor = sl => AVC[[...sl].reduce((a, c) => a + c.charCodeAt(0), 0) % AVC.length];
+  w.ME = { slug: '', n: '' };
+  w.users = () => { const u = G.get('_users', {}); Object.keys(u).forEach(k => { if (typeof u[k] === 'string') u[k] = { n: u[k] }; if (!u[k].c) u[k].c = colorFor(k); }); return u; };
+  w.getAv = sl => G.get('av:' + sl, null);
+  w.setAv = (sl, d) => G.set('av:' + sl, d); w.delAv = sl => G.del('av:' + sl);
+  w.setColor = (sl, c) => { const u = users(); if (u[sl]) { u[sl].c = c; G.set('_users', u); } };
+  w.avHTML = (sl, name, size) => { const u = users()[sl] || {}, im = getAv(sl); return `<span class="av" style="--s:${size || 32}px;background:${u.c || colorFor(sl || 'x')};color:#111">${im ? `<img src="${im}" alt="">` : esc(((name || u.n || '?')[0] || '?').toUpperCase())}</span>`; };
+  w.imgToAvatar = (file, cb) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const S = 160, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), m = Math.min(im.width, im.height); x.drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, S, S); cb(c.toDataURL('image/jpeg', .85)); }; im.onerror = () => alert('That image could not be read. Try a JPG or PNG.'); im.src = r.result; }; r.readAsDataURL(file); };
+  w.remember = () => G.get('_remember', true);
+  const getLast = () => { try { const s = sessionStorage.getItem('lumina:_last'); if (s) return JSON.parse(s); } catch (e) {} return G.get('_last', null); };
+  const setLast = (o, rem) => { try { sessionStorage.removeItem('lumina:_last'); } catch (e) {} G.set('_last', null); if (!o) return; if (rem) G.set('_last', o); else { try { sessionStorage.setItem('lumina:_last', JSON.stringify(o)); } catch (e) {} } };
+  w.setRemember = b => { G.set('_remember', b); if (w.ME.slug) setLast({ slug: w.ME.slug }, b); };
+  w.lastAccount = () => { const l = getLast(); if (!l) return null; const sl = l.slug || slugOf(l.n); return users()[sl] ? sl : null; };
+  w.login = (name, o) => {
+    o = o || {}; const us = users(), n0 = (name || '').trim().slice(0, 30) || 'Guest', sl = o.slug || slugOf(n0), ex = us[sl], n = ex ? ex.n : n0;
+    us[sl] = { n, c: (ex && ex.c) || colorFor(sl) }; G.set('_users', us); if (o.av) setAv(sl, o.av);
+    P = sl + ':'; w.ME = { slug: sl, n };
+    const rem = o.remember !== undefined ? o.remember : remember(); G.set('_remember', rem); setLast({ slug: sl }, rem);
+    U.set('name', n); if (!U.get('since', '')) U.set('since', today());
+    applySettings(); TM.reset('focus'); $('#auth').classList.add('hidden'); buildNav(); route();
   };
-  w.login = name => {
-    const n = (name || '').trim().slice(0, 30) || 'Guest', slug = n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'guest';
-    P = slug + ':'; G.set('_last', { n });
-    const us = G.get('_users', {}); us[slug] = n; G.set('_users', us);
-    U.set('name', n); if (!U.get('since', '')) U.set('since', today()); applySettings(); TM.reset('focus'); $('#auth').classList.add('hidden'); buildNav(); route();
+  w.switchTo = sl => { if (w.TM) TM.reset('focus'); login(null, { slug: sl }); };
+  w.removeAccount = sl => { try { Object.keys(localStorage).filter(k => k.startsWith('lumina:' + sl + ':') || k === 'lumina:av:' + sl).forEach(k => localStorage.removeItem(k)); } catch (e) {} const u = users(); delete u[sl]; G.set('_users', u); };
+  let adding = false, managing = false, pend = null;
+  w.showAuth = add => { adding = !!add; managing = false; pend = null; drawAuth(); $('#auth').classList.remove('hidden'); setTimeout(() => { const f = $('#authn'); if (f && !f.closest('.hidden')) f.focus(); }, 40); };
+  w.signOut = add => { if (w.TM) TM.reset('focus'); setLast(null, false); P = ''; w.ME = { slug: '', n: '' }; const m = $('#umenu'); if (m) m.remove(); applySettings(); $('#view').innerHTML = ''; showAuth(add === true); };
+  function drawAuth() {
+    const us = users(), ids = Object.keys(us), has = ids.length > 0, form = adding || !has;
+    $('#auth-title').textContent = has && !form ? 'Welcome back' : 'Create your profile';
+    $('#auth-sub').textContent = form ? 'Pick a name and an optional photo. Everything stays on this device.' : 'Choose an account to continue.';
+    const l = $('#auth-accts'); l.classList.toggle('hidden', form || !has);
+    l.innerHTML = ids.map(s => `<div class="acct"><button class="acct-b" data-s="${esc(s)}">${avHTML(s, us[s].n, 64)}<b>${esc(us[s].n)}</b></button>${managing ? `<button class="acct-x" data-rm="${esc(s)}" aria-label="Remove ${esc(us[s].n)}">&times;</button>` : ''}</div>`).join('');
+    $('#authf').classList.toggle('hidden', !form); $('#auth-add').classList.toggle('hidden', form); $('#auth-cancel').classList.toggle('hidden', !has);
+    $('#auth-manage').classList.toggle('hidden', form || !has); $('#auth-manage').textContent = managing ? 'Done' : 'Manage accounts';
+    $('#rem').checked = remember(); prev();
+  }
+  const prev = () => { const nm = $('#authn').value.trim(), sl = slugOf(nm); $('#auth-prev').style.background = colorFor(sl); $('#auth-prev').innerHTML = pend ? `<img src="${pend}" alt="">` : esc((nm[0] || '+').toUpperCase()); };
+  w.initAuth = () => {
+    $('#authf').addEventListener('submit', e => { e.preventDefault(); login($('#authn').value, { av: pend, remember: $('#rem').checked }); $('#authn').value = ''; pend = null; });
+    $('#authn').addEventListener('input', prev);
+    $('#auth-file').addEventListener('change', e => { const f = e.target.files[0]; if (f) imgToAvatar(f, d => { pend = d; prev(); }); e.target.value = ''; });
+    $('#auth-add').onclick = () => { adding = true; drawAuth(); $('#authn').focus(); };
+    $('#auth-cancel').onclick = () => { adding = false; pend = null; drawAuth(); };
+    $('#auth-manage').onclick = () => { managing = !managing; drawAuth(); };
+    $('#guest').onclick = () => login('Guest', { remember: $('#rem').checked });
+    $('#auth-accts').addEventListener('click', e => {
+      const rm = e.target.closest('[data-rm]'), b = e.target.closest('[data-s]');
+      if (rm) { const u = users()[rm.dataset.rm]; if (confirm('Remove ' + (u ? u.n : 'this account') + ' and all its notes, tasks and settings from this device?')) { removeAccount(rm.dataset.rm); drawAuth(); } }
+      else if (b) login(null, { slug: b.dataset.s, remember: $('#rem').checked });
+    });
   };
-  w.signOut = () => { if (w.TM) TM.reset('focus'); G.set('_last', null); P = ''; applySettings(); $('#view').innerHTML = ''; showAuth(); };
-
   /* ---- timer engine (global so it keeps running between pages) ---- */
   w.tcfg = () => Object.assign({ f: 25, b: 5, l: 15, r: 4, auto: true, snd: true, sub: '' }, U.get('tcfg', {}));
   const dur = m => { const c = tcfg(); return (m === 'focus' ? c.f : m === 'break' ? c.b : c.l) * 60; };
@@ -529,7 +631,7 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
     const mins = ses.filter(s => s.d === td).reduce((a, s) => a + s.m, 0), pct = Math.min(100, Math.round(mins / c.goal * 100));
     const open = tasks.filter(t => !t.done), up = ev.filter(e => e.d >= td).sort((a, b) => (a.d + (a.tm || '')).localeCompare(b.d + (b.tm || ''))).slice(0, 5);
     const tech = TECH[new Date().getDate() % TECH.length];
-    el.innerHTML = `<section class="hero"><p class="eyebrow" id="hc"></p>
+    el.innerHTML = `<section class="hero">${avHTML(w.ME.slug, name, 72)}<p class="eyebrow" id="hc"></p>
       <h1>${greet()},<br><em>${esc(name)}.</em></h1><p class="sub">${TIPS[new Date().getDate() % TIPS.length]}</p>
       <div class="row" style="flex-wrap:wrap;justify-content:center"><a class="btn primary" href="#/timer">${ic('play')} Start focus</a><a class="btn" href="#/notepad">${ic('pencil')} New note</a><a class="btn" href="#/cards">${ic('cards')} Review cards</a></div>
       <span class="chip">${ic('flame')} ${calcStreak(ses)}-day streak</span></section>
@@ -623,7 +725,8 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
   /* ---------- More menu (mobile) ---------- */
   V.menu = { render(el) {
     const gs = [...new Set(NAV.map(n => n[3]))];
-    el.innerHTML = `<header><span class="eyebrow">Menu</span><h1 style="margin-top:4px">Everything</h1></header>` + gs.map(g => `<p class="eyebrow" style="margin:22px 0 10px">${g}</p><section class="menu">${NAV.filter(n => n[3] === g).map(([id, l, i]) => `<a class="card tap" href="#/${id}"><span class="icon">${ic(i)}</span><b>${l}</b></a>`).join('')}</section>`).join('');
+    el.innerHTML = `<header><span class="eyebrow">Menu</span><h1 style="margin-top:4px">Everything</h1></header><div class="card row" style="margin-top:18px;gap:14px;flex-wrap:wrap">${avHTML(w.ME.slug, w.ME.n, 52)}<div class="grow"><b>${esc(w.ME.n)}</b><br><small class="muted">Signed in on this device</small></div><a class="btn" href="#/settings">Profile</a><button class="btn" data-act="sw">Switch</button></div>` + gs.map(g => `<p class="eyebrow" style="margin:22px 0 10px">${g}</p><section class="menu">${NAV.filter(n => n[3] === g).map(([id, l, i]) => `<a class="card tap" href="#/${id}"><span class="icon">${ic(i)}</span><b>${l}</b></a>`).join('')}</section>`).join('');
+    bind(el, { sw: () => signOut() });
   } };
   w.subjOpts = subjOpts;
 })(window);
@@ -817,17 +920,30 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
   const installCard = () => { const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
     if (w.isStandalone && isStandalone()) return `<section class="card" style="margin-top:14px;max-width:640px"><h2>App</h2><p class="muted" style="margin-top:6px">Lumina is installed on this device.</p></section>`;
     return `<section class="card stack" style="margin-top:14px;max-width:640px"><h2>Install as an app</h2><p class="muted">Gives Lumina its own icon and window, and makes it work offline.</p>${w.deferredInstall ? `<button class="btn primary" data-act="inst">${ic('download')} Install</button>` : ios ? '<p>On iPhone or iPad: tap Share, then Add to Home Screen.</p>' : '<p class="muted">In Chrome or Edge, use the install icon in the address bar or the browser menu, then Install.</p>'}</section>`; };
+  const profileCard = () => { const me = users()[w.ME.slug] || {}, img = getAv(w.ME.slug);
+    return `<section class="card stack" style="margin-top:18px;max-width:640px"><h2>Profile</h2><input type="file" id="pf-file" accept="image/*" hidden>
+      <div class="row" style="gap:16px;flex-wrap:wrap"><label for="pf-file" style="cursor:pointer" title="Change photo">${avHTML(w.ME.slug, w.ME.n, 84)}</label><div class="stack grow" style="min-width:190px"><input class="input" id="nm" value="${esc(w.ME.n)}" maxlength="30" aria-label="Name"><div class="row" style="flex-wrap:wrap;gap:8px"><label for="pf-file" class="btn" style="cursor:pointer">${ic('plus')} ${img ? 'Change photo' : 'Add photo'}</label>${img ? `<button class="btn" data-act="prmav">Remove photo</button>` : ''}</div></div></div>
+      <div><p class="eyebrow" style="margin-bottom:8px">Avatar colour</p><div class="chips">${AVC.map(c => `<button class="chip" data-act="pcol" data-c="${c}" aria-label="Colour" style="background:${c};width:30px;height:30px;padding:0;${c === me.c ? 'outline:2px solid var(--accent);outline-offset:2px' : ''}"></button>`).join('')}</div></div>
+      <label class="item row" style="gap:12px"><span class="grow">Remember me on this device<br><small class="muted">Stay signed in the next time you open Lumina</small></span><span class="switch"><input type="checkbox" id="rm" ${remember() ? 'checked' : ''}><span></span></span></label></section>`; };
+  const acctCard = () => { const us = users(); return `<section class="card stack" style="margin-top:14px;max-width:640px"><h2>Accounts on this device</h2><div class="list">${Object.keys(us).map(s => `<div class="item">${avHTML(s, us[s].n, 36)}<span class="grow">${esc(us[s].n)}${s === w.ME.slug ? ' <span class="chip">You</span>' : ''}</span>${s === w.ME.slug ? '' : `<button class="btn" data-act="acs" data-s="${esc(s)}">Switch</button>`}<button class="x" data-act="acr" data-s="${esc(s)}" aria-label="Remove account">${ic('trash')}</button></div>`).join('')}</div><button class="btn" data-act="acn">${ic('plus')} Add another account</button><p class="muted" style="font-size:.8rem">There is no password or PIN, so anyone using this browser can open any account here.</p></section>`; };
+  const schoolCard = () => { const have = (U.get('subj', null) || NOTES).map(s => s.name.toLowerCase());
+    return `<section class="card stack" style="margin-top:14px;max-width:640px"><h2>Import from your school</h2><p class="muted">Bandon Grammar School 2026/27 key dates and Junior Cycle subjects, from the school website. Always check the school site for changes.</p>
+      <div class="list"><label class="item"><input type="checkbox" class="cb" id="sch-b"><span class="grow">Include boarding dates</span></label><label class="item"><input type="checkbox" class="cb" id="sch-p" checked><span class="grow">Include parent-teacher meetings (all forms)</span></label></div>
+      <div class="row" style="flex-wrap:wrap"><button class="btn primary" data-act="sadd">${ic('calendar')} Add term dates to calendar</button><button class="btn" data-act="srm">Remove them</button></div>
+      <h3 style="margin-top:8px">Junior Cycle subjects</h3>${SCHOOL.groups.map(([t, ns, pre]) => `<p class="eyebrow" style="margin-top:6px">${t}</p><div class="chips">${ns.map(n => { const h = have.includes(n.toLowerCase()); return `<label class="chip" style="cursor:${h ? 'default' : 'pointer'};opacity:${h ? .5 : 1}"><input type="checkbox" class="sch-sub" value="${esc(n)}" ${h ? 'disabled checked' : pre ? 'checked' : ''} style="margin:0"> ${esc(n)}</label>`; }).join('')}</div>`).join('')}
+      <label class="row" style="gap:10px"><input type="checkbox" class="cb" id="sch-r" checked><span>Remove starter subjects I have not ticked (only if I never edited them)</span></label>
+      <button class="btn" data-act="ssub">${ic('plus')} Add ticked subjects</button></section>`; };
   /* ---------- Settings ---------- */
   V.settings = { render(el) {
     function draw() {
       const c = cfg(), n = U.get('name', 'Guest');
       const seg = (k, opts) => `<div class="seg">${opts.map(([v, l]) => `<button data-act="set" data-k="${k}" data-v="${v}" aria-pressed="${c[k] === v}">${l}</button>`).join('')}</div>`;
       el.innerHTML = `<header><span class="eyebrow">Settings</span><h1 style="margin-top:4px">Make it yours</h1></header>
-      <section class="card" style="margin-top:18px;max-width:640px"><h2>Theme</h2><div class="themes">${PALETTES.map(p => { const cu = p.id === 'custom', bg = cu ? c.bgc : p.bg, ac = cu ? c.accent : p.a; return `<button class="theme ${c.palette === p.id ? 'on' : ''}" data-act="pal" data-id="${p.id}" aria-label="${p.n}"><span class="sw" style="background:${bg || 'linear-gradient(135deg,#000 50%,#fff 50%)'}"><i style="background:${ac || '#888'}"></i></span><small>${p.n}</small></button>`; }).join('')}</div>
+      ${profileCard()}
+      <section class="card" style="margin-top:14px;max-width:640px"><h2>Theme</h2><div class="themes">${PALETTES.map(p => { const cu = p.id === 'custom', bg = cu ? c.bgc : p.bg, ac = cu ? c.accent : p.a; return `<button class="theme ${c.palette === p.id ? 'on' : ''}" data-act="pal" data-id="${p.id}" aria-label="${p.n}"><span class="sw" style="background:${bg || 'linear-gradient(135deg,#000 50%,#fff 50%)'}"><i style="background:${ac || '#888'}"></i></span><small>${p.n}</small></button>`; }).join('')}</div>
         ${c.palette === 'custom' ? `<div class="row" style="margin-top:14px;flex-wrap:wrap;gap:16px"><label class="row" style="gap:8px">Accent <input type="color" id="ca" value="${c.accent}"></label><label class="row" style="gap:8px">Background <input type="color" id="cbg" value="${c.bgc}"></label>${seg('base', [['dark', 'Dark'], ['light', 'Light']])}</div>` : ''}
         <p class="muted" style="font-size:.8rem;margin-top:12px">Mono follows the appearance setting below. Other themes set their own light or dark look.</p></section>
       <section class="card" style="margin-top:14px;max-width:640px"><div class="list">
-        <div class="item"><span class="grow">Name<br><small class="muted">Used in your greeting</small></span><input class="input" id="nm" value="${esc(n)}" maxlength="30" style="width:170px"></div>
         <div class="item" style="flex-wrap:wrap"><span class="grow">Appearance</span>${seg('theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']])}</div>
         <div class="item" style="flex-wrap:wrap"><span class="grow">Font<br><small class="muted">Auto = SF on Apple devices, Inter elsewhere</small></span>${seg('font', [['auto', 'Auto'], ['sf', 'SF'], ['inter', 'Inter']])}</div>
         <div class="item" style="flex-wrap:wrap"><span class="grow">Menu width<br><small class="muted">${c.side} px. Or drag the menu edge (PC)</small></span><input type="range" id="sw" min="72" max="380" step="4" value="${c.side}" style="max-width:200px"></div>
@@ -835,10 +951,14 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
         <div class="item"><span class="grow">Daily focus goal<br><small class="muted">Minutes</small></span><input class="input" type="number" id="gl" min="10" max="720" value="${c.goal}" style="width:100px"></div>
         <div class="item"><span class="grow">Weekly focus goal<br><small class="muted">Minutes</small></span><input class="input" type="number" id="wg" min="30" max="5000" value="${c.wgoal}" style="width:100px"></div></div></section>
       ${installCard()}
+      ${schoolCard()}
+      ${acctCard()}
       <section class="card stack" style="margin-top:14px;max-width:640px"><h2>Your data</h2><p class="muted">Everything is stored in this browser only. Last backup: ${U.get('lastbackup', 'never')}.</p>
         <div class="row" style="flex-wrap:wrap"><button class="btn" data-act="exp">${ic('download')} Export</button><label class="btn">${ic('plus')} Import<input type="file" id="imp" accept=".json" hidden></label><button class="btn" data-act="rst">${ic('trash')} Reset</button><button class="btn" data-act="out">${ic('logout')} Sign out</button></div></section>`;
       const ca = $('#ca'); if (ca) { ca.oninput = e => setCfg({ accent: e.target.value }); $('#cbg').oninput = e => setCfg({ bgc: e.target.value }); }
-      $('#nm').onchange = e => { const v = e.target.value.trim() || 'Guest'; U.set('name', v); buildNav(); route(); };
+      $('#nm').onchange = e => { const v = e.target.value.trim().slice(0, 30) || 'Guest', u = users(); U.set('name', v); w.ME.n = v; if (u[w.ME.slug]) { u[w.ME.slug].n = v; G.set('_users', u); } buildNav(); route(); };
+      $('#pf-file').onchange = e => { const f = e.target.files[0]; if (f) imgToAvatar(f, d => { setAv(w.ME.slug, d); buildNav(); draw(); }); };
+      $('#rm').onchange = e => setRemember(e.target.checked);
       $('#sw').oninput = e => { setCfg({ side: +e.target.value }); };
       $('#sw').onchange = draw;
       $('#st').onchange = e => setCfg({ stars: e.target.checked });
@@ -848,6 +968,18 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
     }
     bind(el, {
       set: b => { setCfg({ [b.dataset.k]: b.dataset.v }); draw(); },
+      sadd: () => { const inc = f => $('#sch-' + f).checked, ev = U.get('events', []); let n = 0;
+        SCHOOL.ev.forEach(([d, t, tm, f], i) => { if ((f === 'b' && !inc('b')) || (f === 'p' && !inc('p'))) return; const id = 'bgs-' + d + '-' + i; if (ev.some(e => e.id === id)) return; ev.push({ id, t, d, tm: tm || '', sub: '', ex: false, sch: true }); n++; });
+        U.set('events', ev); alert(n ? 'Added ' + n + ' dates to your calendar.' : 'Those dates are already in your calendar.'); },
+      srm: () => { const ev = U.get('events', []), k = ev.filter(e => !e.sch); U.set('events', k); alert('Removed ' + (ev.length - k.length) + ' school dates.'); },
+      ssub: () => { let subs = (U.get('subj', null) || NOTES).map(s => ({ id: s.id, name: s.name, icon: s.icon, md: s.md })), n = 0, r = 0;
+        $$('.sch-sub:checked:not(:disabled)').map(c => c.value).forEach(nm => { if (subs.some(s => s.name.toLowerCase() === nm.toLowerCase())) return; subs.push({ id: 'sch-' + nm.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name: nm, icon: SCHOOL.icon[nm] || 'book', md: '## Key points\n- ' }); n++; });
+        if ($('#sch-r').checked) { const keep = new Set($$('.sch-sub:checked').map(c => c.value.toLowerCase())); NOTES.forEach(d => { const i = subs.findIndex(s => s.id === d.id && s.md === d.md); if (i >= 0 && !keep.has(d.name.toLowerCase())) { subs.splice(i, 1); r++; } }); }
+        U.set('subj', subs); draw(); alert(n || r ? 'Added ' + n + ' subjects' + (r ? ', removed ' + r + ' unused starter subjects' : '') + '. Find them under Subjects.' : 'Tick at least one new subject first.'); },
+      pcol: b => { setColor(w.ME.slug, b.dataset.c); buildNav(); draw(); },
+      prmav: () => { delAv(w.ME.slug); buildNav(); draw(); },
+      acs: b => switchTo(b.dataset.s), acn: () => signOut(true),
+      acr: b => { const sl = b.dataset.s, u = users()[sl]; if (!confirm('Remove ' + (u ? u.n : 'this account') + ' and all its notes, tasks and settings from this device?')) return; removeAccount(sl); if (sl === w.ME.slug) signOut(); else draw(); },
       pal: b => { setCfg({ palette: b.dataset.id }); draw(); },
       exp: () => { exportData(); draw(); }, inst: () => { if (deferredInstall) { deferredInstall.prompt(); deferredInstall = null; } },
       rst: () => { if (confirm('Delete all notes, tasks, events and cards for this profile? This cannot be undone.')) { U.keys().forEach(k => { if (k !== 'name') U.del(k); }); applySettings(); route(); } },
@@ -1141,13 +1273,9 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
   document.addEventListener('click', e => { if (e.target.closest('#sbtn, #fab')) openS(); });
 })(window);
 </script><script>(function () {
-  initResizer();
-  $('#authf').addEventListener('submit', e => { e.preventDefault(); login($('#authn').value); });
-  $('#guest').onclick = () => login('Guest');
-  $('#authl').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (b) login(b.dataset.u); });
-  applySettings();
-  const last = G.get('_last', null);
-  if (last && last.n) login(last.n); else showAuth();
+  initResizer(); initAuth(); applySettings();
+  const last = lastAccount();
+  if (last) login(null, { slug: last }); else showAuth();
 })();
 </script>
 </body></html>
