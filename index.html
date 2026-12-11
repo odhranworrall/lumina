@@ -283,6 +283,16 @@ html { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
 .acct-b { width: 100%; display: grid; justify-items: center; gap: 8px; padding: 14px 8px; border: 0; border-radius: 18px; background: var(--fill); color: var(--text); font: inherit; cursor: pointer; transition: transform .2s; }
 .acct-b:hover { transform: translateY(-2px); } .acct-b:active { transform: scale(.96); }
 .acct-b small { font-size: .75rem; }
+.lnk { background: none; border: 0; padding: 0; font: inherit; color: var(--text); text-decoration: underline; cursor: pointer; }
+.terms-box { max-height: 210px; overflow: auto; padding: 12px 14px; border-radius: 12px; background: var(--fill); font-size: .82rem; line-height: 1.5; }
+.terms-box h3 { font-size: .9rem; margin: 12px 0 2px; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.chk { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--fill); color: var(--text-3); }
+.chk.on { background: var(--accent); color: var(--on-accent); }
+.chk .ico { width: 15px; height: 15px; }
+.yrs { display: flex; flex-wrap: wrap; gap: 8px; }
+.yrs button { font: inherit; font-size: .85rem; font-weight: 600; color: var(--text); background: var(--fill); border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.yrs button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .acct-b b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 #umenu { position: fixed; left: 12px; bottom: 76px; width: max(210px, calc(var(--side) - 24px)); z-index: 60; padding: 8px; display: grid; gap: 2px; background: var(--card-2); }
 #umenu a, #umenu button { display: flex; align-items: center; gap: 10px; padding: 10px; border: 0; border-radius: 10px; background: none; color: var(--text); font: inherit; text-decoration: none; cursor: pointer; text-align: left; }
@@ -302,7 +312,7 @@ html { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 860px) { #toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); } }
 </style></head>
-<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-book-stack" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol><symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14zM5 19l7-7"/></symbol><symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 5H7l6 7-6 7h11"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol><symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M5 8h14M5 8l-3 7a3 3 0 0 0 6 0zM19 8l-3 7a3 3 0 0 0 6 0z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></symbol><symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></symbol><symbol id="i-logo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="6"/><path d="M9 7.5v6.2a3.3 3.3 0 0 0 3.3 3.3H16"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-7M12 20V6M17 20v-10"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a2 2 0 0 0 0-4"/></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol></svg><canvas id="stars" aria-hidden="true"></canvas>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-book-stack" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol><symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14zM5 19l7-7"/></symbol><symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 5H7l6 7-6 7h11"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol><symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M5 8h14M5 8l-3 7a3 3 0 0 0 6 0zM19 8l-3 7a3 3 0 0 0 6 0z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></symbol><symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></symbol><symbol id="i-logo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="6"/><path d="M9 7.5v6.2a3.3 3.3 0 0 0 3.3 3.3H16"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-7M12 20V6M17 20v-10"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a2 2 0 0 0 0-4"/></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol></svg><canvas id="stars" aria-hidden="true"></canvas>
 <button class="fab" id="fab" aria-label="Search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
 <div class="app">
 <aside class="side" id="side"></aside>
@@ -314,6 +324,8 @@ html { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
 <div class="brand" style="padding:0"><svg class="ico" aria-hidden="true"><use href="#i-logo"/></svg><span class="t">Lumina Study</span></div>
 <div><h1 style="font-size:1.8rem" id="auth-title">Welcome</h1><p class="muted" style="margin-top:6px" id="auth-sub"></p></div>
 <div class="seg hidden" id="auth-seg" style="justify-self:start"><button type="button" data-m="local" aria-pressed="true">On this device</button><button type="button" data-m="cloud" aria-pressed="false">Cloud account</button></div>
+<div id="auth-terms" class="stack"><label class="row" style="gap:10px;align-items:flex-start"><input type="checkbox" class="cb" id="terms-cb" style="margin-top:3px"><span>I have read and agree to the <button type="button" class="lnk" id="terms-read">Terms &amp; Privacy Policy</button>.</span></label><div class="legal terms-box hidden" id="terms-box"></div></div>
+<div id="auth-gate" class="stack hidden"><button class="btn primary" id="gate-go" style="justify-content:center" disabled>Accept and continue</button><button class="x" id="gate-no" style="justify-self:center">I do not agree, sign out</button></div>
 <div id="auth-pick" class="stack hidden"><div id="auth-accts" class="accts"></div></div>
 <div id="auth-local" class="stack">
 <form id="authf" class="form"><div class="row" style="gap:14px"><label for="auth-file" class="av" id="auth-prev" style="--s:64px;cursor:pointer" title="Add a photo">+</label><input type="file" id="auth-file" accept="image/*" hidden><div class="field grow"><label for="authn">Your name</label><input class="input" id="authn" autocomplete="given-name" maxlength="30" placeholder="e.g. Odhran" required></div></div>
@@ -349,7 +361,7 @@ terms:`<p>Last updated 11 December 2026.</p>
 <h3>5. Your content</h3><p>You keep ownership of what you write. Only add material you have the right to use. Please do not paste copyrighted textbooks, past papers or other people's work that you are not allowed to share.</p>
 <h3>6. Study advice</h3><p>Study techniques and calculators are general information. They are not professional advice and cannot guarantee any grade or result. Check important calculations yourself.</p>
 <h3>7. Liability</h3><p>To the extent the law allows, the site's author is not liable for lost data or any loss from using the site. Nothing here limits rights you have by law.</p>
-<h3>8. Changes</h3><p>These terms and the site may change. The date above shows the latest version. Continuing to use the site means you accept the current terms.</p>`,
+<h3>8. Accepting these terms</h3><p>You must accept these terms before you create an account or use Lumina. Your acceptance (the version and the date) is stored on your device only. If the terms change, you will be asked to accept the new version before you continue. If you do not agree, do not use the site.</p><h3>9. Changes</h3><p>These terms and the site may change. The date above shows the latest version.</p>`,
 privacy:`<p>By default Lumina Study keeps everything on your device. It has no analytics and no advertising. If you choose to use a cloud account, the extra information described below is stored online.</p><h3>Cloud accounts (optional)</h3><p><b>Stored online:</b> your username, a login key derived from your password (stored hashed), counters used to slow down password guessing, your sync times, and your notes, tasks, events, flashcards, quiz and paper records, references and profile photo as <b>encrypted data</b>.</p><p><b>What stays private:</b> your password never leaves your device. Your data is encrypted in your browser with a key made from your password before it is uploaded, so the site owner and the hosting provider cannot read it. The whiteboard and device settings are not uploaded.</p><p><b>What others can see:</b> your username, when you sync, how large your data is, and your IP address in the host's standard logs. The data is stored with Supabase, a third-party hosting service, on servers that may be outside your country.</p><p><b>Your devices:</b> a signed-in device keeps a login key and encryption key so it can sync without asking for your password. Anyone with access to that device and browser could use them.</p><p><b>No email, no reset:</b> if you forget your password the cloud copy cannot be recovered. Delete your cloud account any time in Settings to erase the online copy.</p><h3>One account per device</h3><p>Each device holds a single account. Signing out removes that account and its data from the device. A cloud account can be signed in to again. A device-only account is deleted for good, so Lumina downloads a backup file before it does.</p>
 <h3>What is stored on your device</h3><p>Your profile name and photo, notes, tasks, events, flashcards, timer settings and preferences are kept in your browser's local storage on this device only. Without a cloud account nothing is sent anywhere.</p>
 <h3>Cookies and tracking</h3><p>The site does not use advertising or tracking cookies, and loads no third party scripts or fonts.</p>
@@ -463,7 +475,7 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
   };
   let P = '';
   w.G = raw;
-  const NOSYNC = ['settings', 'board', '_ts', '_cloud', 'lastbackup', 'since'];
+  const NOSYNC = ['settings', 'board', '_ts', '_cloud', 'lastbackup', 'since', 'terms'];
   const touch = k => { const t = raw.get(P + '_ts', {}); t[k] = Date.now(); raw.set(P + '_ts', t); if (w.cloudDirty) w.cloudDirty(); };
   w.touchKey = touch;
   w.U = {
@@ -571,21 +583,28 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
   w.setColor = (sl, c) => { const u = users(); if (u[sl]) { u[sl].c = c; G.set('_users', u); } };
   w.avHTML = (sl, name, size) => { const u = users()[sl] || {}, im = getAv(sl); return `<span class="av" style="--s:${size || 32}px;background:${u.c || colorFor(sl || 'x')};color:#111">${im ? `<img src="${im}" alt="">` : esc(((name || u.n || '?')[0] || '?').toUpperCase())}</span>`; };
   w.imgToAvatar = (file, cb) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const S = 160, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), m = Math.min(im.width, im.height); x.drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, S, S); cb(c.toDataURL('image/jpeg', .85)); }; im.onerror = () => alert('That image could not be read. Try a JPG or PNG.'); im.src = r.result; }; r.readAsDataURL(file); };
+  /* terms: must be accepted to create an account; asked again once if the terms change (version = date) */
+  const TERMS_V = '2026-12-11';
+  w.termsOk = () => (U.get('terms', null) || {}).v === TERMS_V;
+  w.acceptTerms = () => U.put('terms', { v: TERMS_V, at: today() });
+  w.YEARS = [['1', '1st Year'], ['2', '2nd Year'], ['3', '3rd Year'], ['ty', 'Transition Year'], ['5', '5th Year'], ['6', '6th Year'], ['other', 'Other']];
+  w.yearLabel = () => { const y = U.get('year', ''), f = YEARS.find(x => x[0] === y); return f ? f[1] : ''; };
   /* one account per device: the account is simply the profile stored on this device */
   w.lastAccount = () => Object.keys(users())[0] || null;
   const hasCloud = sl => { try { return localStorage.getItem('lumina:' + sl + ':_cloud') != null; } catch (e) { return false; } };
   w.login = (name, o) => {
     o = o || {}; const us = users(), n0 = (name || '').trim().slice(0, 30) || 'Guest', sl = o.slug || slugOf(n0), ex = us[sl], n = ex ? ex.n : n0;
     us[sl] = { n, c: (ex && ex.c) || colorFor(sl) }; G.set('_users', us); if (o.av) setAv(sl, o.av);
-    P = sl + ':'; w.ME = { slug: sl, n }; if (o.before) o.before();
+    P = sl + ':'; w.ME = { slug: sl, n }; if (o.before) o.before(); if (o.terms) acceptTerms();
     G.del('_last'); G.del('_remember'); try { sessionStorage.removeItem('lumina:_last'); } catch (e) {}
     if (o.before) U.put('name', n); else U.set('name', n); if (!U.get('since', '')) U.set('since', today());
     applySettings(); TM.reset('focus'); $('#auth').classList.add('hidden'); buildNav(); route(); if (w.cloudSync && w.cloudLinked()) w.cloudSync();
+    if (!termsOk()) showAuth('gate');                         // accounts made before the terms step must accept once
   };
   w.removeAccount = sl => { try { Object.keys(localStorage).filter(k => k.startsWith('lumina:' + sl + ':') || k === 'lumina:av:' + sl).forEach(k => localStorage.removeItem(k)); } catch (e) {} const u = users(); delete u[sl]; G.set('_users', u); };
   const backupOf = sl => { const o = {}, pre = 'lumina:' + sl + ':'; try { Object.keys(localStorage).forEach(k => { if (k.startsWith(pre) && k !== pre + '_cloud') { try { o[k.slice(pre.length)] = JSON.parse(localStorage.getItem(k)); } catch (e) {} } }); } catch (e) {} dl('lumina-backup-' + sl + '-' + today() + '.json', JSON.stringify(o, null, 1), 'application/json'); };
-  let pend = null, amode = 'local', cmode = 'in', pick = false;
-  w.showAuth = mode => { pick = mode === 'pick'; pend = null; amode = (cloudReady() && !Object.keys(users()).length) ? 'cloud' : 'local'; drawAuth(); $('#auth').classList.remove('hidden'); setTimeout(() => { const f = $('#authn'); if (f && !f.closest('.hidden')) f.focus(); }, 40); };
+  let pend = null, amode = 'local', cmode = 'in', mode = '';
+  w.showAuth = m => { mode = m || ''; pend = null; $('#terms-cb').checked = false; $('#terms-box').classList.add('hidden'); amode = (cloudReady() && !Object.keys(users()).length) ? 'cloud' : 'local'; drawAuth(); $('#auth').classList.remove('hidden'); setTimeout(() => { const f = $('#authn'); if (f && !f.closest('.hidden')) f.focus(); }, 40); };
   /* sign out = take the account off this device. A cloud account can be signed in to again; a device-only one is gone, so it is backed up first. */
   w.signOut = async () => {
     const sl = w.ME.slug; if (!sl) return; const m = $('#umenu'); if (m) m.remove(); const nm = w.ME.n || 'this account';
@@ -603,33 +622,39 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
     if (w.TM) TM.reset('focus'); P = ''; w.ME = { slug: '', n: '' }; removeAccount(sl); G.del('_last'); G.del('_remember');
     const me = $('#me'); if (me) me.hidden = true; applySettings(); $('#view').innerHTML = ''; showAuth();
   };
+  const syncTerms = () => { const on = $('#terms-cb').checked; ['#authf button.primary', '#guest', '#ac-go', '#gate-go'].forEach(q => { const e = $(q); if (e) e.disabled = !on; }); };
   function drawAuth() {
-    const us = users(), ids = Object.keys(us), cl = !pick && amode === 'cloud' && cloudReady();
-    $('#auth-seg').classList.toggle('hidden', pick || !cloudReady()); $$('#auth-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === (cl ? 'cloud' : 'local')));
-    ['auth-local', 'auth-local2'].forEach(i => $('#' + i).classList.toggle('hidden', cl || pick)); $('#auth-cloud').classList.toggle('hidden', !cl); $('#auth-pick').classList.toggle('hidden', !pick);
+    const us = users(), ids = Object.keys(us), pick = mode === 'pick', gate = mode === 'gate', cl = !mode && amode === 'cloud' && cloudReady();
+    $('#auth-seg').classList.toggle('hidden', !!mode || !cloudReady()); $$('#auth-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === (cl ? 'cloud' : 'local')));
+    ['auth-local', 'auth-local2'].forEach(i => $('#' + i).classList.toggle('hidden', cl || !!mode)); $('#auth-cloud').classList.toggle('hidden', !cl); $('#auth-pick').classList.toggle('hidden', !pick); $('#auth-gate').classList.toggle('hidden', !gate); $('#auth-terms').classList.toggle('hidden', pick);
     $$('#auth-cloud .seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === cmode)); $('#ac-pw2').classList.toggle('hidden', cmode !== 'new'); $('#ac-go').textContent = cmode === 'new' ? 'Create cloud account' : 'Sign in'; $('#ac-pw').autocomplete = cmode === 'new' ? 'new-password' : 'current-password';
-    $('#auth-title').textContent = pick ? 'Choose your account' : cl ? (cmode === 'new' ? 'Create a cloud account' : 'Sign in to your cloud account') : 'Create your profile';
-    $('#auth-sub').textContent = pick ? 'Lumina now keeps one account per device. Pick the one to keep. The others are removed from this device.' : cl ? 'Use your account on any device. Just a username and password.' : 'Pick a name and an optional photo. Everything stays on this device.';
+    $('#auth-title').textContent = gate ? 'Before you continue' : pick ? 'Choose your account' : cl ? (cmode === 'new' ? 'Create a cloud account' : 'Sign in to your cloud account') : 'Create your profile';
+    $('#auth-sub').textContent = gate ? 'Please read and accept the Terms and Privacy Policy to keep using Lumina.' : pick ? 'Lumina now keeps one account per device. Pick the one to keep. The others are removed from this device.' : cl ? 'Use your account on any device. Just a username and password.' : 'Pick a name and an optional photo. Everything stays on this device.';
     $('#auth-accts').innerHTML = pick ? ids.map(s => `<div class="acct"><button class="acct-b" data-s="${esc(s)}">${avHTML(s, us[s].n, 64)}<b>${esc(us[s].n)}</b><small class="muted">${hasCloud(s) ? 'Cloud account' : 'This device only'}</small></button><button class="x" data-bk="${esc(s)}">Backup</button></div>`).join('') : '';
-    prev();
+    syncTerms(); prev();
   }
   const prev = () => { const nm = $('#authn').value.trim(), sl = slugOf(nm); $('#auth-prev').style.background = colorFor(sl); $('#auth-prev').innerHTML = pend ? `<img src="${pend}" alt="">` : esc((nm[0] || '+').toUpperCase()); };
   w.initAuth = () => {
     $('#auth-seg').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { amode = b.dataset.m; drawAuth(); } });
     $('#auth-cloud .seg').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { cmode = b.dataset.c; $('#ac-msg').textContent = ''; drawAuth(); } });
-    $('#authc').addEventListener('submit', async e => { e.preventDefault(); const btn = $('#ac-go'), u = $('#ac-user').value, pw = $('#ac-pw').value; btn.disabled = true; $('#ac-msg').textContent = cmode === 'new' ? 'Creating your account…' : 'Signing in…';
-      try { if (cmode === 'new') await cloudCreateNew(u, pw, $('#ac-pw2').value); else await cloudSignInNew(u, pw); $('#ac-pw').value = ''; $('#ac-pw2').value = ''; $('#ac-msg').textContent = ''; }
-      catch (err) { $('#ac-msg').textContent = cloudMsg(err); } btn.disabled = false; });
-    $('#authf').addEventListener('submit', e => { e.preventDefault(); login($('#authn').value, { av: pend }); $('#authn').value = ''; pend = null; });
+    $('#authc').addEventListener('submit', async e => { e.preventDefault(); const btn = $('#ac-go'), u = $('#ac-user').value, pw = $('#ac-pw').value; $('#ac-msg').textContent = cmode === 'new' ? 'Creating your account…' : 'Signing in…';
+      if (!$('#terms-cb').checked) { $('#ac-msg').textContent = 'Please accept the Terms and Privacy Policy first.'; return; }
+      btn.disabled = true; try { if (cmode === 'new') await cloudCreateNew(u, pw, $('#ac-pw2').value); else await cloudSignInNew(u, pw); $('#ac-pw').value = ''; $('#ac-pw2').value = ''; $('#ac-msg').textContent = ''; }
+      catch (err) { $('#ac-msg').textContent = cloudMsg(err); } syncTerms(); });
+    $('#authf').addEventListener('submit', e => { e.preventDefault(); if (!$('#terms-cb').checked) return; login($('#authn').value, { av: pend, terms: true }); $('#authn').value = ''; pend = null; });
     $('#authn').addEventListener('input', prev);
     $('#auth-file').addEventListener('change', e => { const f = e.target.files[0]; if (f) imgToAvatar(f, d => { pend = d; prev(); }); e.target.value = ''; });
-    $('#guest').onclick = () => login('Guest');
+    $('#guest').onclick = () => { if ($('#terms-cb').checked) login('Guest', { terms: true }); };
+    $('#terms-cb').onchange = syncTerms;
+    $('#terms-read').onclick = () => { const bx = $('#terms-box'); if (!bx.innerHTML) bx.innerHTML = '<h2 style="font-size:1.05rem">Terms &amp; Conditions</h2>' + LEGAL.terms + '<h2 style="font-size:1.05rem;margin-top:18px">Privacy</h2>' + LEGAL.privacy; bx.classList.toggle('hidden'); };
+    $('#gate-go').onclick = () => { if (!$('#terms-cb').checked) return; acceptTerms(); mode = ''; $('#auth').classList.add('hidden'); toast('Thanks. Terms accepted'); };
+    $('#gate-no').onclick = () => signOut();
     $('#auth-accts').addEventListener('click', e => {
       const bk = e.target.closest('[data-bk]'), b = e.target.closest('[data-s]');
       if (bk) { backupOf(bk.dataset.bk); return; }
       if (!b) return; const us = users(), keep = b.dataset.s, others = Object.keys(us).filter(x => x !== keep), lose = others.filter(x => !hasCloud(x));
       if (!confirm('Keep ' + us[keep].n + ' on this device?\n\n' + others.length + ' other account' + (others.length > 1 ? 's are' : ' is') + ' removed from this device.' + (lose.length ? '\n\nNo cloud copy: ' + lose.map(x => us[x].n).join(', ') + '. That data is lost unless you used Download backup first.' : '\n\nThey all have cloud copies, so you can sign in to them again.'))) return;
-      others.forEach(removeAccount); pick = false; login(null, { slug: keep });
+      others.forEach(removeAccount); mode = ''; login(null, { slug: keep });
     });
   };
   /* ---- timer engine (global so it keeps running between pages) ---- */
@@ -666,16 +691,28 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
   const TIPS = ['Small sessions, done daily, beat long ones done rarely.', 'Test yourself before you feel ready. It shows you what to fix.', 'Put your phone in another room for the next 25 minutes.', 'Explain it out loud. Where you stumble is where to revise.', 'Sleep is part of studying. Protect it.', 'Start with the topic you have been avoiding.', 'Plan tomorrow tonight: three tasks, no more.'];
   const JUMP = [['timer', 'Custom timer', 'Pomodoro, deep work or your own rhythm.', 'timer'], ['techniques', 'Techniques', 'Twelve proven methods, step by step.', 'bulb'], ['notepad', 'Notepad', 'Notes that save as you type.', 'doc'], ['calendar', 'Calendar', 'Plan sessions and count down to exams.', 'calendar'], ['cards', 'Flashcards', 'Spaced repetition built in.', 'cards'], ['calc', 'Calculator', 'Scientific, grades and percentages.', 'calc']];
   const backupBanner = () => { const has = U.get('sessions', []).length || U.get('pad', []).length || U.get('tasks', []).length || U.get('cards', []).length, last = U.get('lastbackup', ''), since = U.get('since', today()); if (!has || (last ? dleft(last) > -7 : dleft(since) > -3)) return ''; return `<div class="card row between" style="margin-bottom:14px;flex-wrap:wrap"><span>${last ? 'It has been over a week since your last backup.' : 'You have not backed up your data yet.'}<br><small class="muted">Your data lives only in this browser.</small></span><button class="btn" data-act="bk">${ic('download')} Back up now</button></div>`; };
+  /* ---- account set-up checklist ---- */
+  const yrChips = act => `<div class="yrs">${YEARS.map(([v, l]) => `<button data-act="${act}" data-v="${v}" aria-pressed="${U.get('year', '') === v}">${l}</button>`).join('')}</div>`;
+  const setupItems = () => { const cl = w.cloudLinked && w.cloudLinked(), cr = w.cloudReady && w.cloudReady(), c = U.get('_cloud', null), tm = U.get('terms', null);
+    return [
+      { id: 'terms', done: termsOk(), t: 'Accept the Terms and Privacy Policy', d: tm && tm.at ? 'Accepted ' + fmtD(tm.at) : '', a: '' },
+      { id: 'year', done: !!yearLabel(), t: 'Choose your school year', d: yearLabel() ? 'You are in ' + yearLabel() + '. Tap another to change it.' : 'Used to tailor Lumina to you.', a: yrChips('su-yr') },
+      { id: 'pic', done: !!getAv(w.ME.slug), t: 'Add a profile picture', d: getAv(w.ME.slug) ? 'Looking good.' : 'Optional, but it makes the app feel like yours.', a: `<label class="btn" for="su-file" style="cursor:pointer">${ic('plus')} ${getAv(w.ME.slug) ? 'Change photo' : 'Add photo'}</label><input type="file" id="su-file" accept="image/*" hidden>` }
+    ].concat(cr ? [{ id: 'cloud', done: !!cl, t: 'Set up cloud sync', d: cl ? 'Signed in as ' + (c ? c.u : '') + '. Your data follows you to any device.' : 'Use your account on your phone, laptop and school computer. Username and password, no email.', a: cl ? '' : `<button class="btn primary" data-act="su-cloud">${ic('cloud')} Set up</button>` }] : []); };
+  const setupAll = () => setupItems().every(i => i.done);
+  const setupCard = () => { if ((U.get('setup', {}) || {}).hide) return ''; const it = setupItems(), n = it.filter(i => i.done).length; if (n === it.length) return '';
+    return `<section class="card stack" id="setup" style="margin-bottom:14px"><div class="row between"><div><p class="eyebrow">Get set up</p><h2>${n} of ${it.length} done</h2></div><button class="x" data-act="su-hide" aria-label="Hide checklist" title="Hide checklist">&times;</button></div><div class="bar"><i style="--v:${Math.round(n / it.length * 100)}%"></i></div>
+      <div class="list">${it.map(i => `<div class="item" style="gap:12px;flex-wrap:wrap;align-items:flex-start"><span class="chk ${i.done ? 'on' : ''}">${ic('tick')}</span><span class="grow" style="min-width:160px"><b>${i.t}</b>${i.d ? `<br><small class="muted">${esc(i.d)}</small>` : ''}</span>${i.a && !(i.done && i.id !== 'year' && i.id !== 'pic') ? `<span style="flex-basis:100%;padding-left:38px">${i.a}</span>` : ''}</div>`).join('')}</div></section>`; };
   const paintToday = el => {
     const name = U.get('name', 'Guest'), c = cfg(), td = today();
     const ses = U.get('sessions', []), tasks = U.get('tasks', []), ev = U.get('events', []);
     const mins = ses.filter(s => s.d === td).reduce((a, s) => a + s.m, 0), pct = Math.min(100, Math.round(mins / c.goal * 100));
     const open = tasks.filter(t => !t.done), up = ev.filter(e => e.d >= td).sort((a, b) => (a.d + (a.tm || '')).localeCompare(b.d + (b.tm || ''))).slice(0, 5);
     const tech = TECH[new Date().getDate() % TECH.length];
-    el.innerHTML = `<section class="hero"><a href="#/settings" title="Edit your profile" style="text-decoration:none">${avHTML(w.ME.slug, name, 88)}</a><p class="eyebrow" id="hc"></p>
+    el.innerHTML = `${setupCard()}<section class="hero"><a href="#/settings" title="Edit your profile" style="text-decoration:none">${avHTML(w.ME.slug, name, 88)}</a><p class="eyebrow" id="hc"></p>
       <h1>${greet()},<br><em>${esc(name)}.</em></h1><p class="sub">${TIPS[new Date().getDate() % TIPS.length]}</p>
       <div class="row" style="flex-wrap:wrap;justify-content:center"><a class="btn primary" href="#/timer">${ic('play')} Start focus</a><a class="btn" href="#/notepad">${ic('pencil')} New note</a><a class="btn" href="#/cards">${ic('cards')} Review cards</a></div>
-      <span class="chip">${ic('flame')} ${calcStreak(ses)}-day streak</span></section>
+      <span class="row" style="gap:8px;justify-content:center;flex-wrap:wrap"><span class="chip">${ic('flame')} ${calcStreak(ses)}-day streak</span>${yearLabel() ? `<span class="chip">${esc(yearLabel())}</span>` : ''}</span></section>
       ${backupBanner()}
       <section class="grid cols-4">
         <div class="card"><p class="eyebrow">Focus today</p><h2>${mins} min</h2><div class="bar" style="margin-top:10px"><i style="--v:${pct}%"></i></div><p class="muted" style="font-size:.78rem;margin-top:6px">Goal ${c.goal} min</p></div>
@@ -693,9 +730,13 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
   const hclock = () => { const n = $('#hc'); if (n) n.textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + new Date().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); };
   V.today = { render(el) {
     paintToday(el); const iv = setInterval(hclock, 20000); leave.push(() => clearInterval(iv));
+    el.addEventListener('change', e => { if (e.target.id !== 'su-file') return; const f = e.target.files[0]; e.target.value = ''; if (!f) return; const was = setupAll(); imgToAvatar(f, d => { setAv(w.ME.slug, d); buildNav(); paintToday(el); if (!was && setupAll()) toast('All set. Setup complete'); }); });
     bind(el, {
       mood: b => moodAct(b),
       bk: () => { exportData(); paintToday(el); },
+      'su-yr': b => { const was = setupAll(); U.set('year', b.dataset.v); paintToday(el); if (!was && setupAll()) toast('All set. Setup complete'); },
+      'su-cloud': () => { w._scrollTo = 'cloud'; location.hash = '#/settings'; },
+      'su-hide': () => { U.set('setup', { hide: true }); paintToday(el); toast('Checklist hidden. Everything is still in Settings'); },
       tick: b => { const t = U.get('tasks', []); const x = t.find(i => i.id === b.dataset.id); if (x) x.done = true; U.set('tasks', t); paintToday(el); }
     });
   } };
@@ -961,6 +1002,7 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
   const installCard = () => { const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
     if (w.isStandalone && isStandalone()) return `<section class="card" style="margin-top:14px;max-width:640px"><h2>App</h2><p class="muted" style="margin-top:6px">Lumina is installed on this device.</p></section>`;
     return `<section class="card stack" style="margin-top:14px;max-width:640px"><h2>Install as an app</h2><p class="muted">Gives Lumina its own icon and window, and makes it work offline.</p>${w.deferredInstall ? `<button class="btn primary" data-act="inst">${ic('download')} Install</button>` : ios ? '<p>On iPhone or iPad: tap Share, then Add to Home Screen.</p>' : '<p class="muted">In Chrome or Edge, use the install icon in the address bar or the browser menu, then Install.</p>'}</section>`; };
+  const yearCard = () => `<section class="card stack" id="yr" style="margin-top:14px;max-width:640px"><h2>School year</h2><div class="yrs">${YEARS.map(([v, l]) => `<button data-act="yr" data-v="${v}" aria-pressed="${U.get('year', '') === v}">${l}</button>`).join('')}</div></section>`;
   const pfFresh = () => ({ n: w.ME.n, av: undefined, c: (users()[w.ME.slug] || {}).c });
   const profileCard = () => { const st = w._pf, cur = getAv(w.ME.slug), photo = st.av === undefined ? cur : st.av, dirty = st.av !== undefined || st.n !== w.ME.n || st.c !== (users()[w.ME.slug] || {}).c;
     return `<section class="card stack" id="pf" style="margin-top:18px;max-width:640px"><h2>Profile</h2><input type="file" id="pf-file" accept="image/*" hidden>
@@ -989,6 +1031,7 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
       const seg = (k, opts) => `<div class="seg">${opts.map(([v, l]) => `<button data-act="set" data-k="${k}" data-v="${v}" aria-pressed="${c[k] === v}">${l}</button>`).join('')}</div>`;
       el.innerHTML = `<header><span class="eyebrow">Settings</span><h1 style="margin-top:4px">Make it yours</h1><p class="muted" style="margin-top:6px">Most settings save automatically. Profile changes use the Save profile button.</p></header>
       ${profileCard()}
+      ${yearCard()}
       ${cloudCard()}
       <section class="card" style="margin-top:14px;max-width:640px"><h2>Theme</h2><div class="themes">${PALETTES.map(p => { const cu = p.id === 'custom', bg = cu ? c.bgc : p.bg, ac = cu ? c.accent : p.a; return `<button class="theme ${c.palette === p.id ? 'on' : ''}" data-act="pal" data-id="${p.id}" aria-label="${p.n}"><span class="sw" style="background:${bg || 'linear-gradient(135deg,#000 50%,#fff 50%)'}"><i style="background:${ac || '#888'}"></i></span><small>${p.n}</small></button>`; }).join('')}</div>
         ${c.palette === 'custom' ? `<div class="row" style="margin-top:14px;flex-wrap:wrap;gap:16px"><label class="row" style="gap:8px">Accent <input type="color" id="ca" value="${c.accent}"></label><label class="row" style="gap:8px">Background <input type="color" id="cbg" value="${c.bgc}"></label>${seg('base', [['dark', 'Dark'], ['light', 'Light']])}</div>` : ''}
@@ -1023,6 +1066,7 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
       sadd1: b => { addSubj([b.dataset.n]); draw(); toast('Added ' + b.dataset.n); },
       saddcore: () => { const n = addSubj(SCHOOL.groups[0][1]); draw(); toast(n ? 'Added ' + n + ' core subjects' : 'Core subjects already added'); },
       srmst: () => { const names = starterList(); if (!names.length) return; const subs = (U.get('subj', null) || NOTES).filter(s => !(NOTES.some(d => d.id === s.id && d.md === s.md) && names.includes(s.name))); U.set('subj', subs.map(s => ({ id: s.id, name: s.name, icon: s.icon, md: s.md }))); draw(); toast('Removed ' + names.length + ' starter subjects'); },
+      yr: b => { U.set('year', b.dataset.v); draw(); toast('Saved'); },
       pcol: b => { w._pf.c = b.dataset.c; draw(); },
       prmav: () => { w._pf.av = null; draw(); },
       pdis: () => { w._pf = pfFresh(); draw(); },
@@ -1034,11 +1078,12 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
     });
     bind(el, cloudActs(draw));
     draw();
+    if (w._scrollTo) { const id = w._scrollTo; w._scrollTo = null; setTimeout(() => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
   } };
 
   /* ---------- Legal ---------- */
   V.legal = { render(el) {
-    el.innerHTML = `<header><span class="eyebrow">Legal</span><h1 style="margin-top:4px">Terms, privacy &amp; copyright</h1></header><section class="stack legal" style="margin-top:18px;max-width:760px">
+    el.innerHTML = `<header><span class="eyebrow">Legal</span><h1 style="margin-top:4px">Terms, privacy &amp; copyright</h1>${(() => { const t = U.get('terms', null); return t && t.at ? `<p class="muted" style="margin-top:6px">You accepted these terms on ${fmtD(t.at)}.</p>` : ''; })()}</header><section class="stack legal" style="margin-top:18px;max-width:760px">
       <details class="card" open><summary><h2>Terms &amp; Conditions</h2></summary>${LEGAL.terms}</details>
       <details class="card"><summary><h2>Privacy</h2></summary>${LEGAL.privacy}</details>
       <details class="card"><summary><h2>Copyright</h2></summary>${LEGAL.copyright}</details></section>`;
@@ -1306,7 +1351,7 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
   MSG.short = 'Use a password of at least 8 characters.'; MSG.mismatch = 'The two passwords do not match.';
 
   /* ---- what syncs, per-key newest-wins merge ---- */
-  const NOSYNC = ['settings', 'board', '_ts', '_cloud', 'lastbackup', 'since'], skip = k => NOSYNC.indexOf(k) >= 0;
+  const NOSYNC = ['settings', 'board', '_ts', '_cloud', 'lastbackup', 'since', 'terms'], skip = k => NOSYNC.indexOf(k) >= 0;
   const linked = () => !!(w.ME && w.ME.slug && cloudReady() && U.get('_cloud', null));
   w.cloudLinked = linked;
   const ts = () => U.get('_ts', {});
@@ -1360,10 +1405,10 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
     U.put('_cloud', { u, ak: k.ak, ek: k.ek, v: r.version || 0 }); await sync(); if (st.s === 'err') throw new Error(st.err); };
   w.cloudSignInNew = async (u, pw) => {               // sign-in screen: new device, no local profile needed yet
     u = cloudUser(u); cloudCheck(u, pw); const k = await cloudKeys(u, pw), r = await rpc('lumina_pull', { p_user: u, p_auth: k.ak }); if (!r.ok) throw new Error(r.err);
-    login(u, { slug: u.replace(/_/g, '-'), before: () => U.put('_cloud', { u, ak: k.ak, ek: k.ek, v: r.version || 0 }) }); await sync(); };
+    login(u, { slug: u.replace(/_/g, '-'), terms: true, before: () => U.put('_cloud', { u, ak: k.ak, ek: k.ek, v: r.version || 0 }) }); await sync(); };
   w.cloudCreateNew = async (u, pw, pw2) => {          // sign-in screen: brand new cloud account
     u = cloudUser(u); cloudCheck(u, pw, pw2); const k = await cloudKeys(u, pw), r = await rpc('lumina_signup', { p_user: u, p_auth: k.ak }); if (!r.ok) throw new Error(r.err);
-    login(u, { slug: u.replace(/_/g, '-'), before: () => U.put('_cloud', { u, ak: k.ak, ek: k.ek, v: 0 }) }); await sync(); };
+    login(u, { slug: u.replace(/_/g, '-'), terms: true, before: () => U.put('_cloud', { u, ak: k.ak, ek: k.ek, v: 0 }) }); await sync(); };
   w.cloudChangePw = async (oldPw, newPw, newPw2) => {
     const c = U.get('_cloud'); cloudCheck(c.u, newPw, newPw2); const ok = await cloudKeys(c.u, oldPw); if (ok.ak !== c.ak) throw new Error('invalid');
     await sync(); if (st.s === 'err') throw new Error(st.err); const c2 = U.get('_cloud'), nk = await cloudKeys(c.u, newPw);
@@ -1375,7 +1420,7 @@ icon:{Mathematics:'sigma',History:'landmark',Science:'flask'}
   /* ---- Settings card ---- */
   w._clm = null;
   w.cloudCard = () => {
-    const c = U.get('_cloud', null), tag = 'style="margin-top:14px;max-width:640px"';
+    const c = U.get('_cloud', null), tag = 'id="cloud" style="margin-top:14px;max-width:640px"';
     const priv = `<details style="margin-top:4px"><summary class="muted" style="cursor:pointer">What is stored, and who can see it?</summary><div class="legal" style="margin-top:6px"><p>Stored in the cloud: your username, a login key made from your password (hashed again on the server), the time of your last sync, and your notes, tasks, events, cards and profile photo as <b>encrypted data</b>.</p><p>Your password never leaves this device. Your data is encrypted here before upload with a key made from your password, so the site owner and the hosting provider cannot read it. They can see your username, when you sync, and how big your data is.</p><p><b>There is no email and no password reset.</b> If you forget your password, the cloud copy cannot be recovered. Devices that are already signed in keep their own copy.</p><p>Your whiteboard and device settings stay on the device. Signed-in devices keep a login key so they can sync without asking for your password. Delete the cloud account at any time to erase the server copy.</p></div></details>`;
     if (!cloudReady()) return `<section class="card stack" ${tag}><h2>Cloud sync</h2><p class="muted">Use your account on other devices. Cloud sync is not switched on for this site yet.</p></section>`;
     if (c && w._clm === 'pw') return `<section class="card stack" ${tag}><h2>Change password</h2><div class="form"><input class="input" type="password" id="cc-old" placeholder="Current password" autocomplete="current-password"><input class="input" type="password" id="cc-pw" placeholder="New password (8+ characters)" autocomplete="new-password"><input class="input" type="password" id="cc-pw2" placeholder="Repeat new password" autocomplete="new-password"></div><p class="muted" id="cc-msg"></p><div class="row"><button class="btn primary" data-act="cl-pwgo">Change password</button><button class="btn" data-act="cl-x">Cancel</button></div></section>`;
