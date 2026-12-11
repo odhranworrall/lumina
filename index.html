@@ -49,7 +49,7 @@ p { margin: 0; line-height: 1.5; }
 
 @media (max-width: 860px) {
   .side { display: none; }
-  .main { margin-left: 0; padding: calc(22px + env(safe-area-inset-top, 0px)) 16px calc(110px + env(safe-area-inset-bottom, 0px)); }
+  .main { margin-left: 0; padding: calc(64px + env(safe-area-inset-top, 0px)) 16px calc(110px + env(safe-area-inset-bottom, 0px)); }
   h1 { font-size: 2rem; }
   .tabbar { display: flex; position: fixed; inset: auto 0 0 0; z-index: 30; padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
     background: var(--card); border-top: 1px solid var(--line); -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); }
@@ -485,7 +485,7 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
     const n = (name || '').trim().slice(0, 30) || 'Guest', slug = n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'guest';
     P = slug + ':'; G.set('_last', { n });
     const us = G.get('_users', {}); us[slug] = n; G.set('_users', us);
-    U.set('name', n); applySettings(); TM.reset('focus'); $('#auth').classList.add('hidden'); buildNav(); route();
+    U.set('name', n); if (!U.get('since', '')) U.set('since', today()); applySettings(); TM.reset('focus'); $('#auth').classList.add('hidden'); buildNav(); route();
   };
   w.signOut = () => { if (w.TM) TM.reset('focus'); G.set('_last', null); P = ''; applySettings(); $('#view').innerHTML = ''; showAuth(); };
 
@@ -522,8 +522,8 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
   /* ---------- Today / landing ---------- */
   const TIPS = ['Small sessions, done daily, beat long ones done rarely.', 'Test yourself before you feel ready. It shows you what to fix.', 'Put your phone in another room for the next 25 minutes.', 'Explain it out loud. Where you stumble is where to revise.', 'Sleep is part of studying. Protect it.', 'Start with the topic you have been avoiding.', 'Plan tomorrow tonight: three tasks, no more.'];
   const JUMP = [['timer', 'Custom timer', 'Pomodoro, deep work or your own rhythm.', 'timer'], ['techniques', 'Techniques', 'Twelve proven methods, step by step.', 'bulb'], ['notepad', 'Notepad', 'Notes that save as you type.', 'doc'], ['calendar', 'Calendar', 'Plan sessions and count down to exams.', 'calendar'], ['cards', 'Flashcards', 'Spaced repetition built in.', 'cards'], ['calc', 'Calculator', 'Scientific, grades and percentages.', 'calc']];
-  const backupBanner = () => { const has = U.get('sessions', []).length || U.get('pad', []).length || U.get('tasks', []).length || U.get('cards', []).length, last = U.get('lastbackup', ''); if (!has || (last && dleft(last) > -7)) return ''; return `<div class="card row between" style="margin-bottom:14px;flex-wrap:wrap"><span>${last ? 'It has been over a week since your last backup.' : 'You have not backed up your data yet.'}<br><small class="muted">Your data lives only in this browser.</small></span><button class="btn" data-act="bk">${ic('download')} Back up now</button></div>`; };
-  V.today = { render(el) {
+  const backupBanner = () => { const has = U.get('sessions', []).length || U.get('pad', []).length || U.get('tasks', []).length || U.get('cards', []).length, last = U.get('lastbackup', ''), since = U.get('since', today()); if (!has || (last ? dleft(last) > -7 : dleft(since) > -3)) return ''; return `<div class="card row between" style="margin-bottom:14px;flex-wrap:wrap"><span>${last ? 'It has been over a week since your last backup.' : 'You have not backed up your data yet.'}<br><small class="muted">Your data lives only in this browser.</small></span><button class="btn" data-act="bk">${ic('download')} Back up now</button></div>`; };
+  const paintToday = el => {
     const name = U.get('name', 'Guest'), c = cfg(), td = today();
     const ses = U.get('sessions', []), tasks = U.get('tasks', []), ev = U.get('events', []);
     const mins = ses.filter(s => s.d === td).reduce((a, s) => a + s.m, 0), pct = Math.min(100, Math.round(mins / c.goal * 100));
@@ -545,9 +545,16 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
         <div class="card"><div class="row between"><h2>Tasks</h2><a class="muted" href="#/tasks">All</a></div><div class="list" style="margin-top:6px">${open.slice(0, 5).map(t => `<label class="item"><input type="checkbox" class="cb" data-act="tick" data-id="${t.id}"><span class="grow">${esc(t.t)}<br><small class="muted">${esc(t.sub)}${t.due ? ' · ' + fmtD(t.due) : ''}</small></span></label>`).join('') || '<p class="muted" style="padding:14px 0">Nothing to do. Add tasks on the Tasks page.</p>'}</div></div>
         <div class="card"><div class="row between"><h2>Coming up</h2><a class="muted" href="#/calendar">Calendar</a></div><div class="list" style="margin-top:6px">${up.map(e => `<div class="item"><span class="icon">${ic(e.ex ? 'flame' : 'calendar')}</span><span class="grow">${esc(e.t)}<br><small class="muted">${fmtD(e.d)}${e.tm ? ' · ' + e.tm : ''}</small></span><span class="chip">${dleft(e.d) === 0 ? 'Today' : dleft(e.d) + 'd'}</span></div>`).join('') || '<p class="muted" style="padding:14px 0">No events. Add some in the calendar.</p>'}</div></div></section>
       <section class="card" style="margin-top:14px"><p class="eyebrow">Technique of the day</p><h2 style="margin:4px 0">${tech.n}</h2><p class="muted">${tech.sum}</p><a class="btn" style="margin-top:12px" href="#/techniques">${ic('bulb')} See all techniques</a></section>`;
-    const hc = () => { const n = $('#hc'); if (n) n.textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + new Date().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); };
-    hc(); const iv = setInterval(hc, 20000); leave.push(() => clearInterval(iv));
-    bind(el, { mood: b => moodAct(b, () => V.today.render(el)), bk: () => { exportData(); V.today.render(el); }, tick: b => { const t = U.get('tasks', []); const x = t.find(i => i.id === b.dataset.id); if (x) x.done = true; U.set('tasks', t); V.today.render(el); } });
+    hclock();
+  };
+  const hclock = () => { const n = $('#hc'); if (n) n.textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + new Date().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); };
+  V.today = { render(el) {
+    paintToday(el); const iv = setInterval(hclock, 20000); leave.push(() => clearInterval(iv));
+    bind(el, {
+      mood: b => moodAct(b),
+      bk: () => { exportData(); paintToday(el); },
+      tick: b => { const t = U.get('tasks', []); const x = t.find(i => i.id === b.dataset.id); if (x) x.done = true; U.set('tasks', t); paintToday(el); }
+    });
   } };
 
   /* ---------- Subjects (notes per subject) ---------- */
@@ -556,8 +563,9 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
     let cur = subs[0] && subs[0].id, editing = false, q = ''; const pd = w.pending; w.pending = null; if (pd && pd.id && subs.some(x => x.id === pd.id)) cur = pd.id;
     const save = () => U.set('subj', subs);
     const md2 = s => { let h = '', o = false; s.split('\n').forEach(l => { if (l.startsWith('## ')) { if (o) { h += '</ul>'; o = false; } h += '<h3>' + esc(l.slice(3)) + '</h3>'; } else if (l.startsWith('- ')) { if (!o) { h += '<ul>'; o = true; } h += '<li>' + esc(l.slice(2)) + '</li>'; } else if (l.trim()) { if (o) { h += '</ul>'; o = false; } h += '<p>' + esc(l) + '</p>'; } }); return h + (o ? '</ul>' : ''); };
+    const commit = () => { const tx = $('#ta'), c = subs.find(x => x.id === cur); if (editing && tx && c) { c.md = tx.value; save(); } };
     function draw() {
-      const s = subs.find(x => x.id === cur) || subs[0];
+      const s = subs.find(x => x.id === cur) || subs[0]; commit();
       const list = subs.filter(x => !q || (x.name + x.md).toLowerCase().includes(q));
       el.innerHTML = `<header><span class="eyebrow">Subjects</span><h1 style="margin-top:4px">Your notes</h1><div class="search"><input class="input" id="q" placeholder="Search notes" value="${esc(q)}">${ic('search')}</div></header>
       <section class="notes-layout"><aside class="card subjects noprint">${list.map(x => `<button class="subject-btn" data-act="pick" data-id="${x.id}" ${x.id === cur ? 'aria-current="true"' : ''}><span class="icon">${ic(x.icon || 'book')}</span><b>${esc(x.name)}</b></button>`).join('')}
@@ -568,7 +576,7 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
       $('#addf').onsubmit = e => { e.preventDefault(); const n = $('#addn').value.trim(); if (!n) return; const id = uid(); subs.push({ id, name: n, icon: 'book', md: '## Key points\n- ' }); cur = id; editing = true; save(); draw(); };
     }
     bind(el, {
-      pick: b => { cur = b.dataset.id; editing = false; draw(); },
+      pick: b => { commit(); cur = b.dataset.id; editing = false; draw(); },
       edit: () => { const s = subs.find(x => x.id === cur); if (editing) { s.md = $('#ta').value; save(); } editing = !editing; draw(); },
       copy: () => { const s = subs.find(x => x.id === cur); navigator.clipboard && navigator.clipboard.writeText('# ' + s.name + '\n\n' + s.md); },
       dl: () => { const s = subs.find(x => x.id === cur); dl(s.id + '.md', '# ' + s.name + '\n\n' + s.md + '\n', 'text/markdown'); },
@@ -754,6 +762,7 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
   /* ---------- Calculator, grades, percentages ---------- */
   function evalExpr(s, rad, ans) {
     s = s.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/\^/g, '**').replace(/(\d+\.?\d*)%/g, '($1/100)');
+    s = s.replace(/(\d|\))\s*(pi\b|ans\b|sin|cos|tan|sqrt|ln|log|abs|\()/g, '$1*$2').replace(/(^|\()\s*-/g, '$10-');
     const ids = s.match(/[a-z]+/gi) || [], ok = ['sin', 'cos', 'tan', 'sqrt', 'ln', 'log', 'abs', 'pi', 'e', 'ans'];
     if (ids.some(i => !ok.includes(i.toLowerCase())) || /[^0-9a-z+\-*/().\s]/i.test(s)) throw 0;
     const k = rad ? 1 : Math.PI / 180, r = new Function('sin', 'cos', 'tan', 'sqrt', 'ln', 'log', 'abs', 'pi', 'e', 'ans', '"use strict";return (' + s + ')')(x => Math.sin(x * k), x => Math.cos(x * k), x => Math.tan(x * k), Math.sqrt, Math.log, Math.log10, Math.abs, Math.PI, Math.E, ans);
@@ -863,11 +872,19 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
     ['h10', '10 hours', '10 hours of focus', D => D.min >= 600], ['h50', '50 hours', '50 hours of focus', D => D.min >= 3000], ['h100', 'Century', '100 hours of focus', D => D.min >= 6000], ['c50', 'Card sharp', 'Review 50 cards', D => D.rev >= 50],
     ['q1', 'Quizzed', 'Finish a quiz', D => D.quiz >= 1], ['q5', 'Quiz master', 'Finish 5 quizzes', D => D.quiz >= 5], ['t10', 'Finisher', 'Complete 10 tasks', D => D.done >= 10], ['p1', 'Paper trail', 'Log a past paper', D => D.papers >= 1], ['n5', 'Note taker', 'Write 5 notepad notes', D => D.notes >= 5]];
   w.badgeData = () => { const ses = U.get('sessions', []); return { ses, best: longest(ses), min: ses.reduce((a, s) => a + s.m, 0), rev: U.get('reviews', 0), quiz: U.get('quizlog', []).length, done: U.get('tasks', []).filter(t => t.done).length, papers: U.get('papers', []).length, notes: U.get('pad', []).length }; };
-  /* mood / energy check-in (used on Today) */
-  w.moodCard = () => { const t = w._mood || {}, n = U.get('mood', []).filter(x => today(new Date(x.t)) === today()).length;
-    const row = (k, l) => `<div class="row" style="gap:6px;flex-wrap:wrap"><span class="muted" style="width:64px">${l}</span>${[1, 2, 3, 4, 5].map(v => `<button class="btn round ${t[k] === v ? 'primary' : ''}" style="width:38px;height:38px" data-act="mood" data-k="${k}" data-v="${v}">${v}</button>`).join('')}</div>`;
-    return `<div class="card stack"><div class="row between"><h2>Check in</h2><span class="muted">${w._moodSaved ? 'Saved' : n ? n + ' today' : '1 low · 5 high'}</span></div>${row('m', 'Mood')}${row('e', 'Energy')}</div>`; };
-  w.moodAct = (b, redraw) => { const t = w._mood = w._mood || {}; t[b.dataset.k] = +b.dataset.v; w._moodSaved = false; if (t.m && t.e) { const a = U.get('mood', []); a.push({ t: Date.now(), m: t.m, e: t.e }); U.set('mood', a.slice(-400)); w._mood = null; w._moodSaved = true; } redraw(); };
+  /* mood / energy check-in (Today). Only the card is redrawn, so nothing is re-bound or duplicated. */
+  const moodInner = () => {
+    const t = w._mood || {}, td = U.get('mood', []).filter(x => today(new Date(x.t)) === today()), last = td[td.length - 1];
+    const row = (k, l) => `<div class="row" style="gap:6px;flex-wrap:wrap"><span class="muted" style="width:64px">${l}</span>${[1, 2, 3, 4, 5].map(v => `<button class="btn round ${t[k] === v ? 'primary' : ''}" style="width:38px;height:38px" data-act="mood" data-k="${k}" data-v="${v}" aria-pressed="${t[k] === v}">${v}</button>`).join('')}</div>`;
+    const note = w._moodMsg || (last ? 'Last check-in ' + new Date(last.t).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }) + ': mood ' + last.m + ', energy ' + last.e : '1 low · 5 high');
+    return `<div class="row between" style="flex-wrap:wrap"><h2>Check in</h2><span class="muted" style="font-size:.85rem">${esc(note)}</span></div>${row('m', 'Mood')}${row('e', 'Energy')}<p class="muted" style="font-size:.78rem">Pick both and it saves. Tap again any time for a new check-in.</p>`;
+  };
+  w.moodCard = () => { w._mood = null; w._moodMsg = ''; return `<div class="card stack" id="mood">${moodInner()}</div>`; };
+  w.moodAct = b => {
+    const t = w._mood = w._mood || {}; t[b.dataset.k] = +b.dataset.v; w._moodMsg = '';
+    if (t.m && t.e) { const a = U.get('mood', []); a.push({ t: Date.now(), m: t.m, e: t.e }); U.set('mood', a.slice(-400)); w._moodMsg = 'Saved: mood ' + t.m + ', energy ' + t.e; w._mood = null; }
+    const m = $('#mood'); if (m) m.innerHTML = moodInner();
+  };
 
   /* ---------- Insights: heatmap, badges, trends ---------- */
   V.insights = { render(el) {
@@ -967,7 +984,7 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
         <div class="row" style="flex-wrap:wrap"><button class="btn primary" data-act="gen">${ic('calendar')} Generate plan</button>${plan && plan.length ? `<button class="btn" data-act="add">Add to calendar</button>` : ''}<button class="btn" data-act="clr">Remove plan from calendar</button></div></section>
       ${plan ? `<section class="card" style="margin-top:14px"><h2>Your plan</h2>${plan.length ? `<div class="list" style="margin-top:6px;max-height:480px;overflow:auto">${plan.map(p => `<div class="item" style="align-items:flex-start"><b style="width:92px;flex:none">${fmtD(p.d)}</b><span class="grow">${p.items.map(i => `${i.tm} ${esc(i.s)}`).join('<br>')}</span></div>`).join('')}</div>` : '<p class="muted">Tick at least one subject and set a future exam date.</p>'}</section>` : ''}`;
     }
-    el.addEventListener('change', e => { const t = e.target; if (t.dataset.s) { const s = R.subs[t.dataset.s]; s[t.dataset.f] = t.type === 'checkbox' ? t.checked : t.dataset.f === 'conf' ? +t.value : t.value; } else if (t.id === 'rh') R.hours = +t.value || 2; else if (t.id === 'rl') R.len = +t.value || 45; else if (t.id === 'rs') R.start = t.value || '16:00'; save(); });
+    el.addEventListener('change', e => { const t = e.target; if (t.dataset.s && R.subs[t.dataset.s]) { const s = R.subs[t.dataset.s]; s[t.dataset.f] = t.type === 'checkbox' ? t.checked : t.dataset.f === 'conf' ? +t.value : t.value; } else if (t.id === 'rh') R.hours = +t.value || 2; else if (t.id === 'rl') R.len = +t.value || 45; else if (t.id === 'rs') R.start = t.value || '16:00'; save(); });
     const strip = () => U.set('events', U.get('events', []).filter(e => !e.rv));
     bind(el, {
       day: b => { R.days[+b.dataset.i] = R.days[+b.dataset.i] ? 0 : 1; save(); draw(); },
@@ -990,7 +1007,7 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
     const cv = $('#bd'), dpr = Math.min(devicePixelRatio || 1, 2), cw = cv.clientWidth || 600, ch = cv.clientHeight || 400; cv.width = cw * dpr; cv.height = ch * dpr;
     const x = cv.getContext('2d'); x.scale(dpr, dpr); x.lineCap = 'round'; x.lineJoin = 'round';
     const saved = U.get('board', null); if (saved) { const im = new Image(); im.onload = () => x.drawImage(im, 0, 0, cw, ch); im.src = saved; }
-    let down = false, lx = 0, ly = 0; const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    let down = false, lx = 0, ly = 0; const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cw / (r.width || cw), (e.clientY - r.top) * ch / (r.height || ch)]; };
     const snap = () => { try { hist.push(x.getImageData(0, 0, cv.width, cv.height)); if (hist.length > 10) hist.shift(); } catch (e) {} };
     cv.addEventListener('pointerdown', e => { snap(); down = true; cv.setPointerCapture(e.pointerId); [lx, ly] = pt(e); x.beginPath(); x.arc(lx, ly, 0.1, 0, 6.3); stroke(lx, ly); });
     function stroke(px, py) { x.globalCompositeOperation = tool === 'era' ? 'destination-out' : 'source-over'; x.strokeStyle = col === 'var' ? (getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#fff') : col; x.lineWidth = tool === 'era' ? size * 4 : size; x.beginPath(); x.moveTo(lx, ly); x.lineTo(px, py); x.stroke(); lx = px; ly = py; }
@@ -1024,7 +1041,7 @@ copyright:`<p>&copy; 2026 Lumina Study. All rights reserved.</p>
         <input class="input" data-f="a" placeholder="Author (Surname, I.)" value="${esc(F.a)}"><div class="form cols"><input class="input" data-f="y" placeholder="Year" value="${esc(F.y)}"><input class="input" data-f="t" placeholder="Title" value="${esc(F.t)}"></div>
         <input class="input" data-f="s" placeholder="${type === 'book' ? 'Publisher' : type === 'web' ? 'Website name' : 'Journal name'}" value="${esc(F.s)}">${type === 'web' ? `<input class="input" data-f="u" placeholder="URL" value="${esc(F.u)}"><input class="input" data-f="ac" placeholder="Date accessed" value="${esc(F.ac)}">` : ''}${type === 'journal' ? `<input class="input" data-f="p" placeholder="Pages (e.g. 12-30)" value="${esc(F.p)}">` : ''}</div>
         <div class="stack"><div class="card"><p class="eyebrow">Preview</p><p class="raw" id="prev" style="margin-top:8px;white-space:normal">${fmt()}</p><div class="row" style="margin-top:12px"><button class="btn" data-act="copy1">${ic('copy')} Copy</button><button class="btn primary" data-act="save">${ic('plus')} Add to list</button></div></div>
-        <div class="card"><div class="row between"><h2>Reference list</h2><button class="btn" data-act="copyall">${ic('copy')} Copy all</button></div><div class="list" style="margin-top:6px">${refs.map((r, i) => `<div class="item"><span class="grow raw" style="white-space:normal">${r}</span><button class="x" data-act="rm" data-i="${i}" aria-label="Remove">${ic('trash')}</button></div>`).join('') || '<p class="muted" style="padding:14px 0">Empty.</p>'}</div></div></div></section>`
+        <div class="card"><div class="row between"><h2>Reference list</h2><button class="btn" data-act="copyall">${ic('copy')} Copy all</button></div><div class="list" style="margin-top:6px">${refs.map((r, i) => `<div class="item"><span class="grow raw" style="white-space:normal">${String(r).replace(/<(?!\/?i>)[^>]*>/g, '')}</span><button class="x" data-act="rm" data-i="${i}" aria-label="Remove">${ic('trash')}</button></div>`).join('') || '<p class="muted" style="padding:14px 0">Empty.</p>'}</div></div></div></section>`
       : `<section class="stack" style="margin-top:18px;max-width:760px"><div class="card form"><textarea class="input" data-e="q" placeholder="Essay question" style="min-height:70px">${esc(E.q)}</textarea><textarea class="input" data-e="th" placeholder="Your thesis in one sentence" style="min-height:70px">${esc(E.th)}</textarea><textarea class="input" data-e="intro" placeholder="Introduction: hook, context, argument" style="min-height:90px">${esc(E.intro)}</textarea></div>
         ${E.paras.map((p, i) => `<div class="card form"><div class="row between"><h3>Paragraph ${i + 1}</h3>${E.paras.length > 1 ? `<button class="x" data-act="rp" data-i="${i}" aria-label="Remove">${ic('trash')}</button>` : ''}</div>${[['p', 'Point'], ['e', 'Evidence'], ['x', 'Explain'], ['l', 'Link back to the question']].map(([k, l]) => `<textarea class="input" data-p="${i}" data-k="${k}" placeholder="${l}" style="min-height:60px">${esc(p[k])}</textarea>`).join('')}</div>`).join('')}
         <button class="btn" data-act="ap">${ic('plus')} Add paragraph</button><div class="card form"><textarea class="input" data-e="con" placeholder="Conclusion: answer the question, no new points" style="min-height:90px">${esc(E.con)}</textarea></div>
